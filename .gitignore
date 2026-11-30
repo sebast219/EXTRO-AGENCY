@@ -27,3 +27,6 @@ dev-server.log
 preloader-check.png
 footer-wave.png
 android-icon-48x48.png
+
+# Lead lists with personal data (kept out of git)
+leads/
