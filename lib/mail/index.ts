@@ -55,7 +55,7 @@ export type Row = { label: string; value: string; href?: string }
    ============================================================ */
 
 function paragraph(text: string): string {
-  return `<p style="margin:0 0 28px;font-family:${FONT_SANS};font-size:15px;line-height:1.7;color:${C.muted}">${escapeHtml(text)}</p>`
+  return `<p style="margin:0 0 28px;font-family:${FONT_SANS};font-size:15.5px;line-height:1.7;color:${C.muted}">${escapeHtml(text)}</p>`
 }
 
 /** Tres celdas grandes: día, fecha y hora. */
@@ -65,7 +65,7 @@ function dateCells(cells: { label: string; value: string }[]): string {
       const divider = i < cells.length - 1 ? `border-right:1px solid ${C.line};` : ''
       return `<td class="cell" valign="top" width="${Math.floor(100 / cells.length)}%" style="padding:16px 18px;${divider}">
           <div style="font-family:${FONT_MONO};font-size:11px;color:${C.muted};margin:0 0 10px">${String(i + 1).padStart(2, '0')} · ${escapeHtml(cell.label)}</div>
-          <div style="font-family:${FONT_DISPLAY};font-size:18px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:${C.text}">${escapeHtml(cell.value)}</div>
+          <div style="font-family:${FONT_DISPLAY};font-size:22px;font-weight:600;letter-spacing:-0.02em;line-height:1.2;color:${C.text}">${escapeHtml(cell.value)}</div>
         </td>`
     })
     .join('')
@@ -82,8 +82,8 @@ function rowsHtml(rows: Row[]): string {
         ? `<a href="${escapeHtml(r.href)}" style="color:${C.body};text-decoration:none">${escapeHtml(r.value)}</a>`
         : escapeHtml(r.value)
       return `<tr>
-          <td class="row-label" valign="top" width="130" style="padding:12px 16px 12px 0;border-bottom:1px solid ${C.line};font-family:${FONT_MONO};font-size:12px;color:${C.muted}">${escapeHtml(r.label)}</td>
-          <td valign="top" style="padding:12px 0;border-bottom:1px solid ${C.line};font-family:${FONT_SANS};font-size:14px;line-height:1.6;color:${C.body};word-break:break-word;white-space:pre-wrap">${value}</td>
+          <td class="row-label" valign="top" width="130" style="padding:12px 16px 12px 0;border-bottom:1px solid ${C.line};font-family:${FONT_MONO};font-size:12px;line-height:1.6;color:${C.muted};padding-top:14px">${escapeHtml(r.label)}</td>
+          <td valign="top" style="padding:12px 0;border-bottom:1px solid ${C.line};font-family:${FONT_SANS};font-size:14.5px;line-height:1.6;color:${C.body};word-break:break-word;white-space:pre-wrap">${value}</td>
         </tr>`
     })
     .join('')
@@ -94,7 +94,7 @@ function rowsHtml(rows: Row[]): string {
 function quoteBlock(label: string, text: string): string {
   return `<div style="margin:0 0 28px">
       <div style="font-family:${FONT_MONO};font-size:12px;color:${C.muted};margin:0 0 10px">${escapeHtml(label)}</div>
-      <div style="padding:18px 20px;border-radius:12px;background:${C.inset};border:1px solid ${C.border};font-family:${FONT_SANS};font-size:14px;line-height:1.7;color:${C.muted};white-space:pre-wrap;word-break:break-word">${escapeHtml(text)}</div>
+      <div style="padding:18px 20px;border-radius:12px;background:${C.inset};border:1px solid rgba(255,255,255,0.08);font-family:${FONT_SANS};font-size:14.5px;line-height:1.7;color:${C.muted};white-space:pre-wrap;word-break:break-word">${escapeHtml(text)}</div>
     </div>`
 }
 
@@ -107,8 +107,8 @@ function ctaButton(href: string, label: string, caption?: string): string {
       <tr><td align="center">
         <table role="presentation" cellpadding="0" cellspacing="0">
           <tr>
-            <td align="center" bgcolor="${C.button}" style="border-radius:10px;background:${C.button}">
-              <a href="${escapeHtml(href)}" style="display:inline-block;padding:16px 28px;font-family:${FONT_SANS};font-size:15px;font-weight:600;color:${C.buttonText};text-decoration:none;border-radius:10px">${escapeHtml(label)} &rarr;</a>
+            <td align="center" bgcolor="${C.button}" style="border-radius:10px;background:${C.button};box-shadow:0 0 0 6px rgba(255,255,255,0.05),0 18px 50px -12px rgba(0,102,255,0.6)">
+              <a href="${escapeHtml(href)}" style="display:inline-block;padding:0 28px;line-height:52px;font-family:${FONT_SANS};font-size:15px;font-weight:600;color:${C.buttonText};text-decoration:none;border-radius:10px">${escapeHtml(label)}&nbsp;&nbsp;&rarr;</a>
             </td>
           </tr>
         </table>
@@ -119,12 +119,12 @@ function ctaButton(href: string, label: string, caption?: string): string {
 
 /** Aviso discreto (borde punteado gris). */
 function notice(text: string): string {
-  return `<div style="margin:0 0 28px;padding:14px 18px;border-radius:12px;border:1px dashed #3f3f46;font-family:${FONT_SANS};font-size:14px;line-height:1.6;color:${C.body}">${escapeHtml(text)}</div>`
+  return `<div style="margin:0 0 28px;padding:14px 18px;border-radius:12px;border:1px dashed #3f3f46;font-family:${FONT_SANS};font-size:13.5px;line-height:1.6;color:${C.body}">${escapeHtml(text)}</div>`
 }
 
 /** Nota final separada por una línea. */
 function closingNote(text: string): string {
-  return `<p style="margin:0;padding-top:22px;border-top:1px solid ${C.line};font-family:${FONT_SANS};font-size:13px;line-height:1.7;color:${C.muted}">${escapeHtml(text)}</p>`
+  return `<p style="margin:0;padding-top:22px;border-top:1px solid ${C.line};font-family:${FONT_SANS};font-size:13.5px;line-height:1.7;color:${C.muted}">${escapeHtml(text)}</p>`
 }
 
 /* ============================================================
@@ -137,7 +137,10 @@ function layout(opts: {
   title: string
   subtitle: string
   body: string
+  /** 'lg' para el título corto de la confirmación (44px), 'md' para los avisos internos (40px). */
+  heroSize?: 'lg' | 'md'
 }): string {
+  const lg = opts.heroSize === 'lg'
   const es = opts.lang === 'es'
   const tagline = es ? 'Empresa de ingeniería de software' : 'Software engineering company'
   const rights = es ? 'Todos los derechos reservados.' : 'All rights reserved.'
@@ -181,12 +184,12 @@ function layout(opts: {
 
         <!-- Tarjeta -->
         <tr>
-          <td bgcolor="${C.card}" style="background:${C.card};border:1px solid #1c1c1f;border-radius:16px;overflow:hidden">
+          <td bgcolor="${C.card}" style="background:${C.card};border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               <tr>
-                <td class="px hero" align="center" bgcolor="${C.heroSolid}" style="padding:52px 40px 44px;text-align:center;background-color:${C.heroSolid};background-image:linear-gradient(180deg,${C.heroFrom} 0%,${C.heroTo} 100%);border-bottom:1px solid #1c1c1f;border-radius:16px 16px 0 0">
-                  <h1 class="hero-title" style="margin:0 0 14px;font-family:${FONT_DISPLAY};font-size:40px;font-weight:600;line-height:1.05;letter-spacing:-0.04em;color:#ffffff">${escapeHtml(opts.title)}</h1>
-                  <p style="margin:0;font-family:${FONT_SANS};font-size:16px;font-weight:500;color:#c9c9d1">${escapeHtml(opts.subtitle)}</p>
+                <td class="px hero" align="center" bgcolor="${C.heroSolid}" style="padding:52px 40px 44px;text-align:center;background-color:${C.heroSolid};background-image:linear-gradient(180deg,${C.heroFrom} 0%,${C.heroTo} 100%);border-bottom:1px solid rgba(255,255,255,0.08);border-radius:15px 15px 0 0">
+                  <h1 class="hero-title" style="margin:0 0 14px;font-family:${FONT_DISPLAY};font-size:${lg ? 44 : 40}px;font-weight:600;line-height:${lg ? 1 : 1.05};letter-spacing:-0.045em;color:#ffffff">${escapeHtml(opts.title)}</h1>
+                  <p style="margin:0;font-family:${FONT_SANS};font-size:${lg ? 17 : 16}px;font-weight:500;color:#bfbfbf;color:rgba(255,255,255,0.75)">${escapeHtml(opts.subtitle)}</p>
                 </td>
               </tr>
               <tr>
@@ -201,7 +204,7 @@ function layout(opts: {
         <!-- Pie -->
         <tr>
           <td style="padding:20px 0 0">
-            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.card}" style="background:${C.card};border:1px solid #17171a;border-radius:16px">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.card}" style="background:${C.card};border:1px solid rgba(255,255,255,0.08);border-radius:16px">
               <tr>
                 <td class="px foot" valign="bottom" style="padding:28px 32px">
                   <table role="presentation" cellpadding="0" cellspacing="0">
@@ -272,6 +275,8 @@ export function bookingNotification(f: {
   notes: string
   meetUrl: string | null
   weekday?: string
+  /** '10 dic 2026': cabe en la celda de fecha. */
+  dateShort?: string
   timeZoneLabel?: string
 }) {
   const firstName = f.name.split(' ')[0]
@@ -284,7 +289,7 @@ export function bookingNotification(f: {
   const cells = f.weekday
     ? [
         { label: 'Día', value: capitalize(f.weekday) },
-        { label: 'Fecha', value: f.dateLabel },
+        { label: 'Fecha', value: f.dateShort ?? f.dateLabel },
         { label: 'Hora', value: f.timeLabel },
       ]
     : [
@@ -316,6 +321,8 @@ export function bookingConfirmation(f: {
   email: string
   notes: string
   dateLabel: string
+  /** '10 dic 2026': cabe en la celda de fecha. */
+  dateShort?: string
   weekday: string
   timeLabel: string
   timeZoneLabel: string
@@ -350,11 +357,12 @@ export function bookingConfirmation(f: {
     preheader: intro,
     title,
     subtitle: greeting,
+    heroSize: 'lg',
     body: `
       ${paragraph(intro)}
       ${dateCells([
         { label: es ? 'Día' : 'Day', value: capitalize(f.weekday) },
-        { label: es ? 'Fecha' : 'Date', value: f.dateLabel },
+        { label: es ? 'Fecha' : 'Date', value: f.dateShort ?? f.dateLabel },
         { label: es ? 'Hora' : 'Time', value: f.timeLabel },
       ])}
       ${rowsHtml(rows)}
