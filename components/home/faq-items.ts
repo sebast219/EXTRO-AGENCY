@@ -21,7 +21,7 @@ const ES: FaqItem[] = [
   },
   {
     q: '¿Cuánto tarda un proyecto?',
-    a: 'Empezamos en 48 horas y la primera entrega funcional llega en 7 días. El tiempo total depende del alcance, y en cada fase ves avances reales en producción.',
+    a: 'En las primeras 48 horas tienes tu solución, y cada semana te mostramos los avances en producción. El tiempo total depende del alcance.',
   },
   {
     q: '¿Quién es dueño del código?',
@@ -56,7 +56,7 @@ const EN: FaqItem[] = [
   },
   {
     q: 'How long does a project take?',
-    a: 'We start within 48 hours and the first working delivery lands in 7 days. Total time depends on scope, and at every phase you see real progress shipped to production.',
+    a: 'Within the first 48 hours you have your solution, and every week we show you the progress in production. Total time depends on scope.',
   },
   {
     q: 'Who owns the code?',

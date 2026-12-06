@@ -40,7 +40,16 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto 
 .nav.is-scrolled{top:10px !important;width:min(900px, calc(100% - 32px)) !important;background:rgba(10,10,12,.88) !important;box-shadow:0 18px 50px rgba(0,0,0,.65), inset 0 1px 0 rgba(255,255,255,.08) !important}
 .nav-a{position:relative}.nav-a::after{content:"";position:absolute;left:0;right:0;bottom:-6px;height:1px;background:#fff;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.nav-a:hover::after{transform:scaleX(1)}
 .w{display:inline-block;overflow:hidden;vertical-align:top;padding:0 .02em .1em;margin-bottom:-.1em}.wi{display:inline-block;will-change:transform}
-.h-spot{position:absolute;left:50%;top:38%;width:720px;height:720px;margin:-360px 0 0 -360px;border-radius:50%;background:radial-gradient(circle,rgba(0,102,255,.16) 0%,transparent 62%);pointer-events:none;z-index:-1;filter:blur(10px)}
+.hx-wall{position:absolute;inset:0;z-index:-2;overflow:hidden;pointer-events:none}
+.hx-drift{position:absolute;inset:0;will-change:transform,opacity}.hx-plane{position:absolute;top:-30%;left:50%;width:110%;height:170%;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;transform:perspective(1800px) rotateX(24deg) rotateZ(-12deg) rotateY(-8deg);transform-origin:0 50%;opacity:.85}
+.hx-col{display:flex;flex-direction:column;gap:18px;will-change:transform;animation-timing-function:linear;animation-iteration-count:infinite}
+.hx-down{animation-name:hxDown}.hx-up{animation-name:hxUp}
+@keyframes hxUp{from{transform:translateY(0)}to{transform:translateY(calc(-50% - 9px))}}
+@keyframes hxDown{from{transform:translateY(calc(-50% - 9px))}to{transform:translateY(0)}}
+.hx-dim{color:rgba(255,255,255,.82)}
+.hx-link{position:relative}.hx-link::after{content:"";position:absolute;left:0;right:23px;bottom:-4px;height:1px;background:currentColor;transform:scaleX(0);transform-origin:0 50%;transition:transform .35s cubic-bezier(.2,.8,.2,1)}.hx-link:hover::after{transform:scaleX(1)}
+@media (max-width:860px){.hx-plane{left:6%;width:150%;opacity:.42}}
+@media (prefers-reduced-motion:reduce){.hx-col{animation:none}}
 @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(0,102,255,.7),0 0 12px rgba(0,102,255,.9)}60%{box-shadow:0 0 0 7px rgba(0,102,255,0),0 0 12px rgba(0,102,255,.9)}}
 
 .caret{display:inline-block;width:8px;height:1.05em;background:#7fb2ff;vertical-align:-0.18em;margin-left:6px;animation:blink 1s steps(1) infinite}

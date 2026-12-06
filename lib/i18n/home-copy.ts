@@ -29,12 +29,13 @@ export type HomeCopy = {
   }
   hero: {
     badge: string
-    titleWords: string[]
-    titleAria: string
+    /** Dos líneas: la primera en blanco, la segunda atenuada. */
+    titleLines: [string, string]
     subtitle: string
     primary: string
     secondary: string
     guarantees: string[]
+    stats: { value: string; label: string }[]
     window: { title: string; live: string }
     terminal: {
       command: string
@@ -217,13 +218,17 @@ const es: HomeCopy = {
   },
   hero: {
     badge: 'Avances constantes · en producción',
-    titleWords: ['Software', 'a', 'medida.', 'En', 'producción', 'en', '7', 'días.'],
-    titleAria: 'Software a medida. En producción en 7 días.',
+    titleLines: ['Software a medida.', 'Tu solución en 48 horas.'],
     subtitle:
-      'Ingeniería de producto para equipos que no pueden esperar meses. Precio fijo, avances constantes en cada fase y el código es tuyo desde el primer día.',
+      'Ingeniería de producto para equipos que no pueden esperar meses. En 48 horas tienes la solución y cada semana ves los avances. Precio fijo y el código es tuyo desde el primer día.',
     primary: 'Agendar llamada de 15 min',
     secondary: 'Ver en producción',
     guarantees: ['+ Precio fijo', '+ Código 100 % tuyo', '+ Empezamos en 48 h'],
+    stats: [
+      { value: '48 h', label: 'tu solución' },
+      { value: 'Semanal', label: 'avances visibles' },
+      { value: '100 %', label: 'código tuyo' },
+    ],
     window: { title: 'tu-empresa · producción', live: 'en vivo' },
     terminal: {
       command: 'extro deploy --cliente',
@@ -461,13 +466,17 @@ const en: HomeCopy = {
   },
   hero: {
     badge: 'Continuous progress · shipped to production',
-    titleWords: ['Custom', 'software.', 'In', 'production', 'in', '7', 'days.'],
-    titleAria: 'Custom software. In production in 7 days.',
+    titleLines: ['Custom software.', 'Your solution in 48 hours.'],
     subtitle:
-      "Engineering for teams that can't wait months. Fixed price, continuous progress at every phase, and the code is yours from day one.",
+      "Engineering for teams that can't wait months. You get the solution within 48 hours and see progress every week. Fixed price, and the code is yours from day one.",
     primary: 'Book a 15-min call',
     secondary: 'See it in production',
     guarantees: ['+ Fixed price', '+ 100 % your code', '+ We start in 48 h'],
+    stats: [
+      { value: '48 h', label: 'your solution' },
+      { value: 'Weekly', label: 'visible progress' },
+      { value: '100 %', label: 'your code' },
+    ],
     window: { title: 'your-company · production', live: 'live' },
     terminal: {
       command: 'extro deploy --client',
