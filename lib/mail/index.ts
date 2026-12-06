@@ -200,7 +200,7 @@ function iconWordmark(size: 'lg' | 'sm'): string {
   const px = size === 'lg' ? 24 : 22
   return `<table role="presentation" cellpadding="0" cellspacing="0">
       <tr>
-        <td valign="middle" style="padding-right:10px"><img src="${ICON_URL}" width="${px}" height="${px}" alt="" style="display:block;width:${px}px;height:${px}px;border-radius:999px;border:0" /></td>
+        <td valign="middle" style="padding-right:10px"><img src="${ICON_URL}" width="${px}" height="${px}" alt="" style="display:block;width:${px}px;height:${px}px;border-radius:${Math.round(px * 0.21)}px;border:0" /></td>
         <td valign="middle" style="font-family:${FONT_DISPLAY};font-size:${size === 'lg' ? 20 : 18}px;font-weight:700;letter-spacing:-0.04em;color:${C.text}">${BRAND}</td>
       </tr>
     </table>`
