@@ -503,19 +503,17 @@ class HomeFx {
       // ---- HERO: entrada coreografiada ----
       const tl = gsap.timeline({ defaults: { ease: EASE } });
       tl.from('.nav', { y: -30, opacity: 0, duration: 1 }, 0)
-        .from('.wi', { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.055 }, 0.2)
-        .from('.h-in', { y: 22, opacity: 0, filter: 'blur(8px)', duration: 1, stagger: 0.1 }, 0.55);
+        // Mismo reveal que las secciones (rise): subida + desenfoque, en cascada.
+        .from('#inicio h1, #inicio .h-in', { y: 32, opacity: 0, filter: 'blur(10px)', duration: 1.1, stagger: 0.12 }, 0.2);
 
-      // Luz del hero que sigue al cursor
-      const spot = document.querySelector('.h-spot'), hero = document.getElementById('inicio');
-      if (spot && hero && fine) {
-        const xTo = gsap.quickTo(spot, 'x', { duration: 1.2, ease: 'power3' });
-        const yTo = gsap.quickTo(spot, 'y', { duration: 1.2, ease: 'power3' });
-        on(hero, 'pointermove', (e) => {
-          const r = hero.getBoundingClientRect();
-          xTo((e.clientX - r.left - r.width / 2) * 0.6);
-          yTo((e.clientY - r.top - r.height * 0.38) * 0.6);
-        });
+      // Hero: el muro de proyectos entra con un zoom lento y, al bajar, se
+      // aleja y se oscurece mientras el texto sube (salida tipo SpaceX).
+      // Entrada y scroll van en capas distintas: si comparten elemento, el
+      // tween de scroll toma como inicio el estado oculto de la entrada.
+      const hero = document.getElementById('inicio'), wall = document.querySelector('.hx-wall'), drift = document.querySelector('.hx-drift');
+      if (hero && wall && drift) {
+        tl.from(wall, { scale: 1.12, opacity: 0, duration: 2.4, ease: 'power2.out' }, 0);
+        gsap.fromTo(drift, { yPercent: 0, scale: 1, opacity: 1 }, { yPercent: -12, scale: 0.94, opacity: 0.35, ease: 'none', immediateRender: false, scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom top', scrub: 0.6 } });
       }
 
       // ---- Reveal genérico (blur + subida, estilo Framer) ----
