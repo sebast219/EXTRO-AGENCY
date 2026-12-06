@@ -3,14 +3,16 @@ import { getServerEnv } from '@/lib/env'
 import { log, captureException } from '@/lib/observability/logger'
 
 /**
- * A-10: Módulo unificado de correo EXTRO
+ * Módulo unificado de correo EXTRO.
  *
- * Sistema de diseño:
- * - Colores: --accent #0066ff, --accent-dark #0044cc, --ink #0a0a0a,
- *            --surface #f5f5f7, --surface-elevated #fafafa, --line #e5e5e5
- * - Tipografía: Space Grotesk (display) + Inter (body)
- * - Radio: 12px
- * - Sombras: sutil en CTAs y tarjetas
+ * Diseño: el de la página "Correos" del lienzo EXTRO Web 1:1 (sobrio, oscuro).
+ * - Fondo #050505, tarjeta #0a0a0b, bordes #27272a, texto #fafafa / #a1a1aa.
+ * - Cabecera con degradado #0044CC → #000000 (color sólido de respaldo para
+ *   clientes que ignoran degradados).
+ * - Space Grotesk (títulos), Inter (texto), JetBrains Mono (etiquetas), con
+ *   respaldos del sistema: la mayoría de clientes no carga fuentes web.
+ *
+ * Todo va en tablas y estilos inline para que Gmail y Outlook lo respeten.
  */
 
 export const escapeHtml = (value: string): string =>
@@ -22,135 +24,205 @@ export const escapeHtml = (value: string): string =>
     .replace(/'/g, '&#039;')
 
 const BRAND = 'EXTRO'
-const FONT_DISPLAY = "'Space Grotesk', 'Helvetica Neue', Arial, sans-serif"
-const FONT_SANS = "Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', sans-serif"
+const ASSETS = 'https://extro.com.co'
+const LOGO_URL = `${ASSETS}/images/brand/extro-logo.png`
+const ICON_URL = `${ASSETS}/icon.png`
 
-export type Row = { label: string; value: string }
+const FONT_DISPLAY = "'Space Grotesk', 'Helvetica Neue', Arial, sans-serif"
+const FONT_SANS = "Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
+const FONT_MONO = "'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace"
+
+const C = {
+  page: '#050505',
+  card: '#0a0a0b',
+  inset: '#0c0c0d',
+  line: '#27272a',
+  border: '#1f1f22',
+  text: '#fafafa',
+  body: '#e4e4e7',
+  muted: '#a1a1aa',
+  heroFrom: '#0044cc',
+  heroTo: '#000000',
+  heroSolid: '#06173d',
+  button: '#fafafa',
+  buttonText: '#18181b',
+}
+
+export type Row = { label: string; value: string; href?: string }
 
 /* ============================================================
    COMPONENTES BASE
    ============================================================ */
 
-function statusDot(color: string): string {
-  return `<span style="display:inline-block;width:6px;height:6px;border-radius:50%;background:${color};margin-right:8px;vertical-align:middle"></span>`
+function paragraph(text: string): string {
+  return `<p style="margin:0 0 28px;font-family:${FONT_SANS};font-size:15px;line-height:1.7;color:${C.muted}">${escapeHtml(text)}</p>`
 }
 
-function rowsHtml(rows: Row[]): string {
-  return rows
-    .map(
-      (r, i) => `
-      <div style="padding:14px 0;border-bottom:1px solid ${i === rows.length - 1 ? 'transparent' : '#f0f0f0'}">
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#8a8a8a;margin-bottom:6px">${escapeHtml(r.label)}</div>
-        <div style="font-size:15px;color:#0a0a0a;line-height:1.6;word-break:break-word;white-space:pre-wrap;font-weight:500">${escapeHtml(r.value)}</div>
-      </div>`
-    )
+/** Tres celdas grandes: día, fecha y hora. */
+function dateCells(cells: { label: string; value: string }[]): string {
+  const tds = cells
+    .map((cell, i) => {
+      const divider = i < cells.length - 1 ? `border-right:1px solid ${C.line};` : ''
+      return `<td class="cell" valign="top" width="${Math.floor(100 / cells.length)}%" style="padding:16px 18px;${divider}">
+          <div style="font-family:${FONT_MONO};font-size:11px;color:${C.muted};margin:0 0 10px">${String(i + 1).padStart(2, '0')} · ${escapeHtml(cell.label)}</div>
+          <div style="font-family:${FONT_DISPLAY};font-size:18px;font-weight:600;letter-spacing:-0.02em;line-height:1.25;color:${C.text}">${escapeHtml(cell.value)}</div>
+        </td>`
+    })
     .join('')
-}
-
-function gradientLine(): string {
-  return `<div style="height:1px;background:linear-gradient(90deg,transparent 0%,#e5e5e5 20%,#e5e5e5 80%,transparent 100%);margin:24px 0"></div>`
-}
-
-function ctaButton(href: string, label: string): string {
-  return `
-    <table role="presentation" cellpadding="0" cellspacing="0" style="margin:28px 0 12px">
-      <tr>
-        <td style="border-radius:10px;background:linear-gradient(135deg,#0066ff,#0044cc);box-shadow:0 4px 14px rgba(0,102,255,0.25)">
-          <a href="${escapeHtml(href)}"
-             style="display:inline-block;padding:16px 36px;color:#ffffff;text-decoration:none;font-size:15px;font-weight:600;border-radius:10px">
-            ${escapeHtml(label)}
-          </a>
-        </td>
-      </tr>
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border:1px solid ${C.line};border-radius:12px;border-collapse:separate;margin:0 0 20px">
+      <tr>${tds}</tr>
     </table>`
+}
+
+/** Lista de datos: etiqueta mono a la izquierda, valor a la derecha. */
+function rowsHtml(rows: Row[]): string {
+  const trs = rows
+    .map((r) => {
+      const value = r.href
+        ? `<a href="${escapeHtml(r.href)}" style="color:${C.body};text-decoration:none">${escapeHtml(r.value)}</a>`
+        : escapeHtml(r.value)
+      return `<tr>
+          <td class="row-label" valign="top" width="130" style="padding:12px 16px 12px 0;border-bottom:1px solid ${C.line};font-family:${FONT_MONO};font-size:12px;color:${C.muted}">${escapeHtml(r.label)}</td>
+          <td valign="top" style="padding:12px 0;border-bottom:1px solid ${C.line};font-family:${FONT_SANS};font-size:14px;line-height:1.6;color:${C.body};word-break:break-word;white-space:pre-wrap">${value}</td>
+        </tr>`
+    })
+    .join('')
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="border-top:1px solid ${C.line};margin:0 0 28px">${trs}</table>`
+}
+
+/** Bloque de texto libre (mensaje o notas del cliente). */
+function quoteBlock(label: string, text: string): string {
+  return `<div style="margin:0 0 28px">
+      <div style="font-family:${FONT_MONO};font-size:12px;color:${C.muted};margin:0 0 10px">${escapeHtml(label)}</div>
+      <div style="padding:18px 20px;border-radius:12px;background:${C.inset};border:1px solid ${C.border};font-family:${FONT_SANS};font-size:14px;line-height:1.7;color:${C.muted};white-space:pre-wrap;word-break:break-word">${escapeHtml(text)}</div>
+    </div>`
+}
+
+/** Botón blanco centrado con una línea de apoyo debajo. */
+function ctaButton(href: string, label: string, caption?: string): string {
+  const captionHtml = caption
+    ? `<div style="font-family:${FONT_MONO};font-size:12px;color:${C.muted};margin:12px 0 0;word-break:break-all">${escapeHtml(caption)}</div>`
+    : ''
+  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:4px 0 28px">
+      <tr><td align="center">
+        <table role="presentation" cellpadding="0" cellspacing="0">
+          <tr>
+            <td align="center" bgcolor="${C.button}" style="border-radius:10px;background:${C.button}">
+              <a href="${escapeHtml(href)}" style="display:inline-block;padding:16px 28px;font-family:${FONT_SANS};font-size:15px;font-weight:600;color:${C.buttonText};text-decoration:none;border-radius:10px">${escapeHtml(label)} &rarr;</a>
+            </td>
+          </tr>
+        </table>
+        ${captionHtml}
+      </td></tr>
+    </table>`
+}
+
+/** Aviso discreto (borde punteado gris). */
+function notice(text: string): string {
+  return `<div style="margin:0 0 28px;padding:14px 18px;border-radius:12px;border:1px dashed #3f3f46;font-family:${FONT_SANS};font-size:14px;line-height:1.6;color:${C.body}">${escapeHtml(text)}</div>`
+}
+
+/** Nota final separada por una línea. */
+function closingNote(text: string): string {
+  return `<p style="margin:0;padding-top:22px;border-top:1px solid ${C.line};font-family:${FONT_SANS};font-size:13px;line-height:1.7;color:${C.muted}">${escapeHtml(text)}</p>`
 }
 
 /* ============================================================
    LAYOUT PRINCIPAL
    ============================================================ */
 
-type LayoutVariant = 'default' | 'hero-blue' | 'notification'
-
 function layout(opts: {
-  eyebrow: string
+  lang: 'es' | 'en'
+  preheader: string
+  title: string
+  subtitle: string
   body: string
-  variant?: LayoutVariant
-  statusColor?: string
 }): string {
-  const variant = opts.variant ?? 'default'
-  const status = opts.statusColor ? statusDot(opts.statusColor) : ''
-
-  // Hero condicional
-  const hero = variant === 'hero-blue'
-    ? opts.body // El body ya incluye el hero
-    : `<div style="padding:32px">${opts.body}</div>`
+  const es = opts.lang === 'es'
+  const tagline = es ? 'Empresa de ingeniería de software' : 'Software engineering company'
+  const rights = es ? 'Todos los derechos reservados.' : 'All rights reserved.'
 
   return `<!DOCTYPE html>
-<html lang="es">
+<html lang="${opts.lang}">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="color-scheme" content="light" />
-  <meta name="supported-color-schemes" content="light" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <meta name="color-scheme" content="dark" />
+  <meta name="supported-color-schemes" content="dark" />
+  <title>${escapeHtml(opts.title)}</title>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
-    @media (prefers-color-scheme: dark) {
-      body { background-color: #0a0a0a !important; }
-      .email-wrapper { background-color: #141414 !important; }
-      .card { background-color: #1a1a1a !important; border-color: #2a2a2a !important; }
-      .text-primary { color: #f5f5f7 !important; }
-      .text-secondary { color: #a0a0a0 !important; }
-      .text-muted { color: #6b6b6b !important; }
-      .row-border { border-color: #2a2a2a !important; }
+    body { margin:0; padding:0; background:${C.page}; }
+    @media (max-width:620px) {
+      .outer { padding:24px 12px 32px !important; }
+      .px { padding-left:22px !important; padding-right:22px !important; }
+      .hero { padding-top:40px !important; padding-bottom:34px !important; }
+      .hero-title { font-size:30px !important; }
+      .cell { display:block !important; width:auto !important; border-right:0 !important; border-bottom:1px solid ${C.line} !important; }
+      .cell:last-child { border-bottom:0 !important; }
+      .row-label { width:96px !important; }
+      .foot { display:block !important; width:auto !important; text-align:left !important; }
+      .foot-r { padding-top:0 !important; }
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background:#f5f5f7;font-family:${FONT_SANS};-webkit-font-smoothing:antialiased">
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="background:#f5f5f7;padding:40px 16px">
-    <tr><td align="center">
-      <table role="presentation" width="640" cellpadding="0" cellspacing="0" style="max-width:640px;width:100%" class="email-wrapper">
+<body style="margin:0;padding:0;background:${C.page};-webkit-font-smoothing:antialiased">
+  <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.page}">${escapeHtml(opts.preheader)}</div>
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.page}" style="background:${C.page}">
+    <tr><td class="outer" align="center" style="padding:40px 16px 48px">
+      <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
 
-        <!-- Header -->
+        <!-- Logo -->
         <tr>
-          <td style="padding:0 0 24px">
+          <td style="padding:0 4px 20px">
+            <img src="${LOGO_URL}" width="96" height="28" alt="${BRAND}" style="display:block;width:96px;height:28px;border:0" />
+          </td>
+        </tr>
+
+        <!-- Tarjeta -->
+        <tr>
+          <td bgcolor="${C.card}" style="background:${C.card};border:1px solid #1c1c1f;border-radius:16px;overflow:hidden">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               <tr>
-                <td>
-                  <span style="font-family:${FONT_DISPLAY};font-size:22px;font-weight:700;letter-spacing:2px;color:#0a0a0a" class="text-primary">
-                    ${BRAND}<span style="color:#0066ff">.</span>
-                  </span>
+                <td class="px hero" align="center" bgcolor="${C.heroSolid}" style="padding:52px 40px 44px;text-align:center;background-color:${C.heroSolid};background-image:linear-gradient(180deg,${C.heroFrom} 0%,${C.heroTo} 100%);border-bottom:1px solid #1c1c1f;border-radius:16px 16px 0 0">
+                  <h1 class="hero-title" style="margin:0 0 14px;font-family:${FONT_DISPLAY};font-size:40px;font-weight:600;line-height:1.05;letter-spacing:-0.04em;color:#ffffff">${escapeHtml(opts.title)}</h1>
+                  <p style="margin:0;font-family:${FONT_SANS};font-size:16px;font-weight:500;color:#c9c9d1">${escapeHtml(opts.subtitle)}</p>
                 </td>
-                <td align="right" style="font-size:11px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#6b6b6b" class="text-muted">
-                  ${status}${escapeHtml(opts.eyebrow)}
+              </tr>
+              <tr>
+                <td class="px" style="padding:36px 40px 40px">
+                  ${opts.body}
                 </td>
               </tr>
             </table>
           </td>
         </tr>
 
-        <!-- Card principal -->
+        <!-- Pie -->
         <tr>
-          <td style="background:#ffffff;border:1px solid #e5e5e5;border-radius:14px;overflow:hidden" class="card">
-            ${hero}
+          <td style="padding:20px 0 0">
+            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.card}" style="background:${C.card};border:1px solid #17171a;border-radius:16px">
+              <tr>
+                <td class="px foot" valign="bottom" style="padding:28px 32px">
+                  <table role="presentation" cellpadding="0" cellspacing="0">
+                    <tr>
+                      <td valign="middle" style="padding-right:10px"><img src="${ICON_URL}" width="24" height="24" alt="" style="display:block;width:24px;height:24px;border-radius:999px;border:0" /></td>
+                      <td valign="middle" style="font-family:${FONT_DISPLAY};font-size:20px;font-weight:700;letter-spacing:-0.04em;color:${C.text}">${BRAND}</td>
+                    </tr>
+                  </table>
+                  <div style="margin-top:10px;font-family:${FONT_SANS};font-size:13px;color:${C.muted}">${tagline}</div>
+                </td>
+                <td class="px foot foot-r" valign="bottom" align="right" style="padding:28px 32px;text-align:right;font-family:${FONT_SANS};font-size:13px;line-height:1.6;color:${C.muted}">
+                  <a href="mailto:hola@extro.com.co" style="color:${C.text};text-decoration:none">hola@extro.com.co</a><br />
+                  Medellín, Colombia
+                </td>
+              </tr>
+            </table>
           </td>
         </tr>
-
-        <!-- Footer premium -->
         <tr>
-          <td align="center" style="padding:32px 20px 0">
-            <div style="background:#0a0a0a;border-radius:12px;padding:28px 24px;text-align:center">
-              <div style="font-family:${FONT_DISPLAY};font-size:18px;font-weight:700;letter-spacing:2px;color:#ffffff">${BRAND}</div>
-              <div style="font-size:13px;color:#8a8a8a;margin-top:10px">Empresa de ingeniería de software</div>
-              <div style="font-size:12px;color:#6b6b6b;margin-top:16px;line-height:1.8">
-                hola@extro.com.co<br/>
-                Medellín, Colombia
-              </div>
-              <div style="font-size:11px;color:#4a4a4a;margin-top:16px;padding-top:16px;border-top:1px solid #2a2a2a">
-                © 2026 ${BRAND}. Todos los derechos reservados.
-              </div>
-            </div>
+          <td align="center" style="padding:20px 0 0;font-family:${FONT_MONO};font-size:11px;color:${C.muted}">
+            © 2026 ${BRAND}. ${rights}
           </td>
         </tr>
 
@@ -159,6 +231,8 @@ function layout(opts: {
   </table>
 </body></html>`
 }
+
+const capitalize = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1)
 
 /* ============================================================
    PLANTILLAS
@@ -170,41 +244,23 @@ export function contactNotification(f: {
   project: string
   message: string
 }) {
+  const firstName = f.name.split(' ')[0]
+  const rows: Row[] = [
+    { label: 'Nombre', value: f.name },
+    { label: 'Email', value: f.email, href: `mailto:${f.email}` },
+  ]
+  if (f.project) rows.push({ label: 'Proyecto', value: f.project })
+
   return layout({
-    variant: 'notification',
-    statusColor: '#22c55e',
-    eyebrow: 'Nuevo lead',
+    lang: 'es',
+    preheader: `Nuevo mensaje de ${f.name} desde extro.com.co`,
+    title: `${f.name} quiere construir algo`,
+    subtitle: 'Recibido desde el formulario de contacto de extro.com.co',
     body: `
-      <div style="padding:8px 0 16px">
-        <h2 style="font-family:${FONT_DISPLAY};font-size:20px;font-weight:600;color:#0a0a0a;margin:0 0 8px;letter-spacing:-0.01em" class="text-primary">
-          ${escapeHtml(f.name)} quiere construir algo
-        </h2>
-        <p style="font-size:14px;color:#6b6b6b;margin:0" class="text-muted">
-          Recibido desde el formulario de contacto de extro.com.co
-        </p>
-      </div>
-
-      ${gradientLine()}
-
-      ${rowsHtml([
-        { label: 'Nombre', value: f.name },
-        { label: 'Email', value: f.email },
-        { label: 'Proyecto', value: f.project },
-      ])}
-
-      <div style="margin-top:8px">
-        <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#8a8a8a;margin-bottom:8px">Mensaje</div>
-        <div style="background:#fafafa;border-radius:10px;padding:20px;font-size:14px;color:#0a0a0a;line-height:1.7;white-space:pre-wrap;border:1px solid #f0f0f0" class="text-primary">
-          ${escapeHtml(f.message)}
-        </div>
-      </div>
-
-      <div style="margin-top:24px;text-align:center">
-        <a href="mailto:${escapeHtml(f.email)}"
-           style="display:inline-block;padding:12px 28px;background:#0a0a0a;color:#ffffff;text-decoration:none;font-size:14px;font-weight:600;border-radius:10px">
-          Responder a ${escapeHtml(f.name.split(' ')[0])}
-        </a>
-      </div>`,
+      ${rowsHtml(rows)}
+      ${quoteBlock('Mensaje', f.message)}
+      ${ctaButton(`mailto:${f.email}`, `Responder a ${firstName}`, f.email)}
+      ${closingNote(`Al responder, el correo va directo a ${firstName}.`)}`,
   })
 }
 
@@ -215,55 +271,43 @@ export function bookingNotification(f: {
   timeLabel: string
   notes: string
   meetUrl: string | null
+  weekday?: string
+  timeZoneLabel?: string
 }) {
+  const firstName = f.name.split(' ')[0]
   const rows: Row[] = [
     { label: 'Nombre', value: f.name },
-    { label: 'Email', value: f.email },
-    { label: 'Fecha', value: f.dateLabel },
-    { label: 'Hora', value: f.timeLabel },
+    { label: 'Email', value: f.email, href: `mailto:${f.email}` },
   ]
+  if (f.timeZoneLabel) rows.push({ label: 'Zona horaria', value: f.timeZoneLabel })
+
+  const cells = f.weekday
+    ? [
+        { label: 'Día', value: capitalize(f.weekday) },
+        { label: 'Fecha', value: f.dateLabel },
+        { label: 'Hora', value: f.timeLabel },
+      ]
+    : [
+        { label: 'Fecha', value: f.dateLabel },
+        { label: 'Hora', value: f.timeLabel },
+      ]
 
   return layout({
-    variant: 'notification',
-    statusColor: '#f59e0b',
-    eyebrow: 'Llamada agendada',
+    lang: 'es',
+    preheader: `${f.name} · ${f.dateLabel} ${f.timeLabel}`,
+    title: `${f.name} agendó una intro call`,
+    subtitle: 'Desde el calendario de extro.com.co',
     body: `
-      <div style="padding:8px 0 16px">
-        <h2 style="font-family:${FONT_DISPLAY};font-size:20px;font-weight:600;color:#0a0a0a;margin:0 0 8px;letter-spacing:-0.01em" class="text-primary">
-          ${escapeHtml(f.name)} agendó una intro call
-        </h2>
-        <p style="font-size:14px;color:#6b6b6b;margin:0" class="text-muted">
-          Desde el calendario de extro.com.co
-        </p>
-      </div>
-
-      ${gradientLine()}
-
+      ${paragraph('Tienes una llamada de introducción de 15 minutos. La invitación de Google Calendar ya está en tu agenda.')}
+      ${dateCells(cells)}
       ${rowsHtml(rows)}
-
+      ${f.notes ? quoteBlock('Notas del cliente', f.notes) : ''}
       ${
         f.meetUrl
-          ? `<div style="margin-top:16px;padding:16px;background:#f0f7ff;border-radius:10px;border:1px solid #dbeafe">
-               <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#0066ff;margin-bottom:6px">Google Meet</div>
-               <a href="${escapeHtml(f.meetUrl)}" style="font-size:14px;color:#0066ff;font-weight:500;word-break:break-all;text-decoration:none">${escapeHtml(f.meetUrl)}</a>
-             </div>`
-          : `<div style="margin-top:16px;padding:16px;background:#fef3c7;border-radius:10px;border:1px solid #fde68a">
-               <div style="font-size:13px;color:#92400e;font-weight:500">
-                 ⚠️ Sin enlace de Meet: revisa las credenciales de Google Calendar.
-               </div>
-             </div>`
+          ? ctaButton(f.meetUrl, 'Entrar a la reunión', f.meetUrl.replace(/^https?:\/\//, ''))
+          : notice('No se generó el enlace de Meet. Revisa las credenciales de Google Calendar.')
       }
-
-      ${
-        f.notes
-          ? `<div style="margin-top:16px">
-               <div style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:#8a8a8a;margin-bottom:8px">Notas del cliente</div>
-               <div style="background:#fafafa;border-radius:10px;padding:16px;font-size:14px;color:#0a0a0a;line-height:1.7;white-space:pre-wrap;border:1px solid #f0f0f0" class="text-primary">
-                 ${escapeHtml(f.notes)}
-               </div>
-             </div>`
-          : ''
-      }`,
+      ${closingNote(`Responde a este correo para escribirle directamente a ${firstName}.`)}`,
   })
 }
 
@@ -281,7 +325,6 @@ export function bookingConfirmation(f: {
   const es = f.locale === 'es'
   const firstName = f.name.split(' ')[0]
 
-  const confirmedLabel = es ? 'CONFIRMADO' : 'CONFIRMED'
   const title = es ? 'Reunión confirmada' : 'Meeting confirmed'
   const greeting = es ? `Hola ${firstName},` : `Hi ${firstName},`
   const intro = es
@@ -295,64 +338,32 @@ export function bookingConfirmation(f: {
     ? 'También recibes la invitación de calendario de Google con el recordatorio. Si necesitas mover la hora, responde a este correo.'
     : 'You also get the Google Calendar invite with a reminder. If you need to reschedule, just reply to this email.'
 
-  const details: Row[] = [
-    { label: es ? 'Día' : 'Day', value: f.weekday },
-    { label: es ? 'Fecha' : 'Date', value: f.dateLabel },
-    { label: es ? 'Hora' : 'Time', value: `${f.timeLabel} · ${f.timeZoneLabel}` },
+  const rows: Row[] = [
+    { label: es ? 'Zona horaria' : 'Time zone', value: f.timeZoneLabel },
     { label: es ? 'Duración' : 'Duration', value: es ? '15 minutos' : '15 minutes' },
     { label: es ? 'Tu correo' : 'Your email', value: f.email },
   ]
-  if (f.notes) details.push({ label: es ? 'Notas' : 'Notes', value: f.notes })
+  if (f.notes) rows.push({ label: es ? 'Notas' : 'Notes', value: f.notes })
 
   return layout({
-    variant: 'hero-blue',
-    eyebrow: es ? 'Reunión confirmada' : 'Meeting confirmed',
+    lang: f.locale,
+    preheader: intro,
+    title,
+    subtitle: greeting,
     body: `
-      <!-- Hero azul con profundidad -->
-      <div style="background:linear-gradient(135deg,#3388ff 0%,#0066ff 45%,#0044cc 100%);padding:48px 32px 40px;text-align:center;position:relative;overflow:hidden">
-        <!-- Elemento decorativo sutil -->
-        <div style="position:absolute;top:-60px;right:-60px;width:200px;height:200px;background:rgba(255,255,255,0.03);border-radius:50%"></div>
-        <div style="position:absolute;bottom:-40px;left:-40px;width:150px;height:150px;background:rgba(255,255,255,0.03);border-radius:50%"></div>
-
-        <div style="position:relative;z-index:1">
-          <div style="display:inline-block;font-size:11px;font-weight:700;letter-spacing:2px;color:#ffffff;border:1px solid rgba(255,255,255,0.35);border-radius:999px;padding:8px 18px;margin-bottom:20px;background:rgba(255,255,255,0.08);backdrop-filter:blur(4px)">
-            ✓ ${escapeHtml(confirmedLabel)}
-          </div>
-          <div style="font-family:${FONT_DISPLAY};font-size:28px;font-weight:700;color:#ffffff;letter-spacing:-0.02em;line-height:1.15;margin-bottom:12px">
-            ${escapeHtml(title)}
-          </div>
-          <div style="font-size:16px;color:rgba(255,255,255,0.9);font-weight:500">
-            ${escapeHtml(greeting)}
-          </div>
-        </div>
-      </div>
-
-      <div style="padding:36px 32px 32px">
-        <p style="font-size:15px;color:#404040;line-height:1.7;margin:0 0 28px;letter-spacing:-0.01em" class="text-secondary">
-          ${escapeHtml(intro)}
-        </p>
-
-        <div style="background:#fafafa;border:1px solid #f0f0f0;border-radius:12px;padding:20px 24px;margin-bottom:28px">
-          ${rowsHtml(details)}
-        </div>
-
-        ${
-          f.meetUrl
-            ? `<div style="text-align:center;margin-bottom:8px">
-                 ${ctaButton(f.meetUrl, joinLabel)}
-                 <p style="font-size:12px;color:#8a8a8a;margin:8px 0 0;word-break:break-all" class="text-muted">${escapeHtml(f.meetUrl)}</p>
-               </div>`
-            : `<div style="background:#fef3c7;border:1px solid #fde68a;border-radius:10px;padding:16px 20px;margin-bottom:24px">
-                 <p style="font-size:14px;color:#92400e;margin:0;font-weight:500">${escapeHtml(noLink)}</p>
-               </div>`
-        }
-
-        <div style="border-top:1px solid #f0f0f0;padding-top:20px;margin-top:24px">
-          <p style="font-size:13px;color:#737373;line-height:1.7;margin:0" class="text-muted">
-            ${escapeHtml(calendarNote)}
-          </p>
-        </div>
-      </div>`,
+      ${paragraph(intro)}
+      ${dateCells([
+        { label: es ? 'Día' : 'Day', value: capitalize(f.weekday) },
+        { label: es ? 'Fecha' : 'Date', value: f.dateLabel },
+        { label: es ? 'Hora' : 'Time', value: f.timeLabel },
+      ])}
+      ${rowsHtml(rows)}
+      ${
+        f.meetUrl
+          ? ctaButton(f.meetUrl, joinLabel, f.meetUrl.replace(/^https?:\/\//, ''))
+          : notice(noLink)
+      }
+      ${closingNote(calendarNote)}`,
   })
 }
 
