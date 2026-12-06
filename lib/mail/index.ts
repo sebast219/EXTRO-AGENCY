@@ -166,7 +166,7 @@ function layout(opts: {
   <title>${escapeHtml(opts.title)}</title>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
-    body { margin:0; padding:0; background:${C.page}; }
+    body { margin:0; padding:0; }
     @supports ((-webkit-background-clip:text) or (background-clip:text)) {
       .hero-title {
         background:linear-gradient(180deg,#ffffff 0%,#ffffff 40%,rgba(255,255,255,0.55) 100%);
@@ -175,22 +175,26 @@ function layout(opts: {
       }
     }
     @media (max-width:620px) {
-      .outer { padding:24px 12px 32px !important; }
-      .px { padding-left:22px !important; padding-right:22px !important; }
+      .outer { padding:8px 8px 16px !important; }
+      .frame { padding:20px 6px 24px !important; border-radius:18px !important; }
+      .px { padding-left:18px !important; padding-right:18px !important; }
       .hero { padding-top:40px !important; padding-bottom:34px !important; }
       .hero-title { font-size:30px !important; }
       .cell { display:block !important; width:auto !important; border-right:0 !important; border-bottom:1px solid ${C.line} !important; }
       .cell:last-child { border-bottom:0 !important; }
-      .row-label { width:96px !important; }
+      .row-label { width:88px !important; }
       .foot { display:block !important; width:auto !important; text-align:left !important; }
       .foot-r { padding-top:0 !important; }
     }
   </style>
 </head>
-<body style="margin:0;padding:0;background:${C.page};-webkit-font-smoothing:antialiased">
+<body style="margin:0;padding:0;-webkit-font-smoothing:antialiased">
   <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:${C.page}">${escapeHtml(opts.preheader)}</div>
-  <table role="presentation" width="100%" cellpadding="0" cellspacing="0" bgcolor="${C.page}" style="background:${C.page}">
-    <tr><td class="outer" align="center" style="padding:40px 16px 48px">
+  <!-- El fondo negro ya no ocupa todo el ancho del cliente: va en un marco de 640px con esquinas redondas. -->
+  <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+    <tr><td class="outer" align="center" style="padding:24px 12px 32px">
+     <table role="presentation" width="640" cellpadding="0" cellspacing="0" bgcolor="${C.page}" style="width:100%;max-width:640px;background:${C.page};border-radius:24px">
+      <tr><td class="frame" align="center" style="padding:36px 20px 40px;border-radius:24px">
       <table role="presentation" width="600" cellpadding="0" cellspacing="0" style="width:100%;max-width:600px">
 
         <!-- Logo -->
@@ -248,6 +252,8 @@ function layout(opts: {
         </tr>
 
       </table>
+      </td></tr>
+     </table>
     </td></tr>
   </table>
 </body></html>`
@@ -366,7 +372,7 @@ export function bookingConfirmation(f: {
   const rows: Row[] = [
     { label: es ? 'Zona horaria' : 'Time zone', value: f.timeZoneLabel },
     { label: es ? 'Duración' : 'Duration', value: es ? '15 minutos' : '15 minutes' },
-    { label: es ? 'Tu correo' : 'Your email', value: f.email },
+    { label: es ? 'Tu correo' : 'Your email', value: f.email, href: `mailto:${f.email}` },
   ]
   if (f.notes) rows.push({ label: es ? 'Notas' : 'Notes', value: f.notes })
 
