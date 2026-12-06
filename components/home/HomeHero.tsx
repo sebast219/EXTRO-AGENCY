@@ -40,7 +40,7 @@ export default function HomeHero({ lang }: { lang: Locale }) {
           {WALL.map((col, ci) => (
             <div key={ci} className={`hx-col ${ci % 2 ? 'hx-up' : 'hx-down'}`} style={{ animationDuration: `${70 + ci * 9}s` }}>
               {[...col, ...col].map((n, i) => (
-                <img key={`${n}-${i}`} src={`/images/work/work-${n}.webp`} alt="" decoding="async" fetchPriority={ci < 2 && i < 2 ? 'auto' : 'low'} style={shot} />
+                <img key={`${n}-${i}`} src={`/images/work/sm/work-${n}.webp`} alt="" decoding="async" fetchPriority={ci < 2 && i < 2 ? 'auto' : 'low'} style={shot} />
               ))}
             </div>
           ))}
@@ -54,7 +54,7 @@ export default function HomeHero({ lang }: { lang: Locale }) {
 
       <div style={{ flex: 1, display: 'flex', flexDirection: 'column', justifyContent: 'flex-end', width: '100%', maxWidth: 1152, margin: '0 auto', padding: '140px 24px 0', boxSizing: 'border-box' }}>
         <h1 style={{ margin: '0 0 28px', fontFamily: 'var(--font-space),sans-serif', fontWeight: 600, fontSize: 'clamp(36px, 5.8vw, 92px)', lineHeight: 0.94, letterSpacing: '-0.05em' }}>
-          <span className="grad" style={{ display: 'block' }}>{firstLine}</span>
+          <span className="grad" style={{ display: 'block' }}>{firstLine}</span>{' '}
           <span className="hx-dim" style={{ display: 'block', maxWidth: '11em', textWrap: 'balance' }}>{secondLine}</span>
         </h1>
         <p className="h-in" style={{ margin: '0 0 36px', maxWidth: 540, fontSize: 'clamp(16px, 1.3vw, 19px)', lineHeight: 1.6, color: 'rgba(255,255,255,0.62)', textWrap: 'pretty' }}>

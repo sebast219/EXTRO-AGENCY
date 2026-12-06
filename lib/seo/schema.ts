@@ -95,3 +95,17 @@ export function blogPostingSchema(post: { slug: string; title: string; excerpt: 
     mainEntityOfPage: { '@type': 'WebPage', '@id': url },
   }
 }
+
+/** Migas de pan: Inicio → … → página actual. Cada item lleva su path sin idioma. */
+export function breadcrumbSchema(items: { name: string; path: string }[], lang: Locale) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: items.map((item, i) => ({
+      '@type': 'ListItem',
+      position: i + 1,
+      name: item.name,
+      item: absoluteUrl(item.path, lang),
+    })),
+  }
+}

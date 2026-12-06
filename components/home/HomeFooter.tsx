@@ -23,7 +23,7 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
           </a>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px clamp(32px, 7vw, 120px)", fontSize: "14px", lineHeight: "1.45", color: "rgba(255,255,255,0.86)" }}>
             <p style={{ margin: "0" }}>
-              {c.role[0]}
+              {c.role[0]}{' '}
               <br />
               {c.role[1]}
             </p>
@@ -51,9 +51,9 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
           </a>
         </div>
         <h2 style={{ margin: "0 auto", fontFamily: "var(--font-space),sans-serif", fontWeight: "700", fontSize: "clamp(40px, min(6.6vw, 10.5vh), 112px)", lineHeight: "0.88", letterSpacing: "-0.045em", textTransform: "uppercase", textAlign: "center", width: "100%", maxWidth: "1340px", backgroundImage: "linear-gradient(180deg, #ffffff 100%, #daa47f 100%)", backgroundClip: "text", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
-          {c.heading[0]}
+          {c.heading[0]}{' '}
           <br />
-          {c.heading[1]}
+          {c.heading[1]}{' '}
           <br />
           <span style={{ color: "rgb(0, 102, 255)" }}>
             {c.heading[2]}
@@ -119,7 +119,7 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
               </span>
             </div>
             <p style={{ margin: "0", fontSize: "15px", lineHeight: "1.4", color: "rgba(255,255,255,0.86)" }}>
-              {c.studioLines[0]}
+              {c.studioLines[0]}{' '}
               <br />
               {c.studioLines[1]}
             </p>
