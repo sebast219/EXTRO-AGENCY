@@ -126,7 +126,7 @@ test.describe('SEO (M-4, A-7)', () => {
     const faq = blocks.map((b) => JSON.parse(b)).find((d) => d['@type'] === 'FAQPage')
     expect(faq).toBeDefined()
     expect(faq.inLanguage).toBe('en')
-    expect(faq.mainEntity[0].name).toMatch(/startups|companies/i)
+    expect(faq.mainEntity[0].name).toMatch(/software agency/i)
   })
 })
 
