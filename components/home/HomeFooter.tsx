@@ -18,7 +18,7 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
       <div className="ft-in" style={{ position: "relative", zIndex: "1", minHeight: "min(100vh, 900px)", display: "flex", flexDirection: "column", padding: "clamp(84px, 11vh, 100px) clamp(20px, 3vw, 48px) clamp(14px, 2vh, 22px)", boxSizing: "border-box" }}>
         <div style={{ display: "flex", flexWrap: "wrap", alignItems: "flex-start", justifyContent: "space-between", gap: "20px 32px", minHeight: "112px", marginBottom: "24px" }}>
           <a href={`${base}#inicio`} aria-label={c.homeAria} style={{ display: "inline-flex", alignItems: "center", gap: "10px", color: "#fff", textDecoration: "none", fontFamily: "var(--font-space),sans-serif", fontWeight: "700", fontSize: "26px", letterSpacing: "-0.04em" }}>
-            <img data-lazy-src="/icon.png" alt="" style={{ width: "30px", height: "30px", borderRadius: "999px", objectFit: "cover" }} />
+            <img data-lazy-src="/icon.png" alt="" style={{ width: "30px", height: "30px", borderRadius: "7px", objectFit: "cover" }} />
             {"EXTRO "}
           </a>
           <div style={{ display: "flex", flexWrap: "wrap", gap: "12px clamp(32px, 7vw, 120px)", fontSize: "14px", lineHeight: "1.45", color: "rgba(255,255,255,0.86)" }}>
