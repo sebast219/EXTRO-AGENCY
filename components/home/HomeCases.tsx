@@ -198,9 +198,6 @@ export default function HomeCases({ lang }: { lang: Locale }) {
             </a>
           </div>
         </div>
-        <p style={{ position: "absolute", left: "0", right: "0", bottom: "22px", zIndex: "30", margin: "0", textAlign: "center", fontFamily: "var(--font-mono),monospace", fontSize: "11.5px", color: "rgba(255,255,255,0.4)" }}>
-          {c.note}
-        </p>
       </div>
     </section>
   )

@@ -1,4 +1,18 @@
-import { test, expect } from '@playwright/test'
+import { test as base, expect } from '@playwright/test'
+
+/**
+ * Cada caso (y cada reintento) sale desde su propia IP. Sin proxy delante,
+ * `next start` confía en `x-real-ip`; si todos compartieran el bucket
+ * `unknown`, el límite de 3 reservas por minuto tumbaría la suite.
+ */
+let ipCounter = 0
+const test = base.extend({
+  extraHTTPHeaders: async ({}, provide, testInfo) => {
+    ipCounter += 1
+    const n = testInfo.workerIndex * 1000 + ipCounter
+    await provide({ 'x-real-ip': `10.${testInfo.retry}.${Math.floor(n / 256) % 256}.${n % 256}` })
+  },
+})
 
 /**
  * Recorrido crítico: agendar una llamada.
@@ -54,7 +68,7 @@ test.describe('Agendamiento', () => {
     await page.locator('#reserva button[data-slot]:not([disabled])').first().click()
 
     await page.getByLabel(/nombre|name/i).fill('Cliente de Prueba')
-    await page.getByLabel(/email/i).fill('prueba@example.com')
+    await page.getByLabel(/correo|email/i).fill('prueba@example.com')
     await page.getByRole('checkbox').check()
 
     const booking = page.waitForResponse((r) => r.url().endsWith('/api/booking'))

@@ -93,9 +93,10 @@ describe('bookingSchema', () => {
     expect(bookingSchema.safeParse({ ...validBooking, email: 'no-es-email' }).success).toBe(false)
   })
 
-  it('el campo trampa debe venir vacío', () => {
-    expect(bookingSchema.safeParse({ ...validBooking, website: '' }).success).toBe(true)
-    expect(bookingSchema.safeParse({ ...validBooking, website: 'spam' }).success).toBe(false)
+  it('el campo trampa pasa la validación para que la ruta lo descarte en silencio', () => {
+    const parsed = bookingSchema.safeParse({ ...validBooking, website: 'spam' })
+    expect(parsed.success).toBe(true)
+    expect(parsed.success && parsed.data.website).toBe('spam')
   })
 })
 

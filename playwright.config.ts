@@ -31,6 +31,7 @@ export default defineConfig({
     timeout: 240_000,
     env: {
       MAIL_DRY_RUN: '1',
+      E2E: '1',
       NEXT_PUBLIC_FOMO_SLOTS: '0',
       LOG_LEVEL: 'warn',
     },

@@ -32,6 +32,14 @@ const schema = z.object({
    */
   MAIL_DRY_RUN: z.enum(['0', '1']).default('0'),
 
+  /**
+   * Solo lo define playwright.config.ts. Las pruebas e2e corren contra el build
+   * de producción (NODE_ENV=production) y necesitan MAIL_DRY_RUN igualmente.
+   * Forzar NODE_ENV=development en `next build` rompe el prerender, así que la
+   * excepción va aquí, explícita y con nombre propio.
+   */
+  E2E: z.enum(['0', '1']).default('0'),
+
   // --- Google Calendar + Meet (opcional; degrada sin él) -----------------
   GOOGLE_CALENDAR_ID: z.string().trim().optional(),
   // Modo A · Workspace: service account con delegación amplia de dominio.
@@ -69,7 +77,8 @@ export type ServerEnv = z.infer<typeof schema> & {
 let cached: ServerEnv | null = null
 
 function derive(raw: z.infer<typeof schema>): ServerEnv {
-  const mailDryRun = raw.MAIL_DRY_RUN === '1' && raw.NODE_ENV !== 'production'
+  const dryRunAllowed = raw.NODE_ENV !== 'production' || raw.E2E === '1'
+  const mailDryRun = raw.MAIL_DRY_RUN === '1' && dryRunAllowed
 
   const googleMode: ServerEnv['googleMode'] =
     raw.GOOGLE_CALENDAR_ID && raw.GOOGLE_SERVICE_ACCOUNT_EMAIL && raw.GOOGLE_PRIVATE_KEY
@@ -102,7 +111,7 @@ export function getServerEnv(): ServerEnv {
   const env = derive(parsed.data)
 
   // Invariantes que solo aplican en producción.
-  if (isProd) {
+  if (isProd && env.E2E !== '1') {
     const missing: string[] = []
     if (!env.RESEND_API_KEY) missing.push('RESEND_API_KEY')
     if (missing.length) {

@@ -49,8 +49,11 @@ export const contactSchema = z.object({
     .min(10, 'Cuéntanos un poco más del proyecto (mínimo 10 caracteres).')
     .max(2000, 'El mensaje es demasiado largo.'),
   locale: localeSchema,
-  /** Campo trampa: los bots lo rellenan, las personas no lo ven. */
-  website: z.string().max(0).optional(),
+  /**
+   * Campo trampa: los bots lo rellenan, las personas no lo ven. Se acepta aquí
+   * y la ruta lo descarta con un 200: un 400 le diría al bot que hay trampa.
+   */
+  website: z.string().max(500).optional(),
 })
 
 export const bookingSchema = z.object({
@@ -63,7 +66,7 @@ export const bookingSchema = z.object({
     .refine((t) => (ALL_SLOTS as string[]).includes(t), 'Ese horario no está disponible.'),
   notes: z.string().trim().max(1000, 'Las notas son demasiado largas.').default(''),
   locale: localeSchema,
-  website: z.string().max(0).optional(),
+  website: z.string().max(500).optional(),
 })
 
 export const availabilityQuerySchema = z.object({

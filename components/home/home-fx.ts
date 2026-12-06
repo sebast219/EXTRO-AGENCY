@@ -504,15 +504,7 @@ class HomeFx {
       const tl = gsap.timeline({ defaults: { ease: EASE } });
       tl.from('.nav', { y: -30, opacity: 0, duration: 1 }, 0)
         .from('.wi', { yPercent: 115, rotate: 4, duration: 1.2, stagger: 0.055 }, 0.2)
-        .from('.h-in', { y: 22, opacity: 0, filter: 'blur(8px)', duration: 1, stagger: 0.1 }, 0.55)
-        .from('.h-win', { y: 90, opacity: 0, duration: 1.6 }, 0.7)
-        .from('.t-line', { opacity: 0, x: -10, duration: 0.45, stagger: 0.28, ease: 'power2.out' }, 1.3);
-
-      // Ventana de despliegue: se "levanta" en 3D al hacer scroll
-      gsap.fromTo('.h-win-in', { rotateX: 14, scale: 0.94 }, {
-        rotateX: 0, scale: 1, ease: 'none',
-        scrollTrigger: { trigger: '.h-win', start: 'top 95%', end: 'top 25%', scrub: 0.8 }
-      });
+        .from('.h-in', { y: 22, opacity: 0, filter: 'blur(8px)', duration: 1, stagger: 0.1 }, 0.55);
 
       // Luz del hero que sigue al cursor
       const spot = document.querySelector('.h-spot'), hero = document.getElementById('inicio');

@@ -243,15 +243,6 @@ export default function HomeBooking() {
     >
       <div style={{ maxWidth: 880, margin: '0 auto', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 30 }}>
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', textAlign: 'center' }}>
-          <h2
-            className="grad rv"
-            style={{ margin: '0 0 16px', fontFamily: space, fontWeight: 600, fontSize: 'clamp(34px, 4.2vw, 52px)', lineHeight: 1, letterSpacing: '-0.04em', textWrap: 'balance' }}
-          >
-            {c.title}
-          </h2>
-          <p style={{ margin: '0 0 22px', maxWidth: '46ch', fontSize: 16, lineHeight: 1.6, color: 'rgba(255,255,255,0.6)' }}>
-            {c.subtitle}
-          </p>
           <ul style={{ margin: 0, padding: 0, listStyle: 'none', display: 'flex', flexWrap: 'wrap', justifyContent: 'center', gap: '8px 10px', fontSize: 13.5, color: 'rgba(255,255,255,0.75)' }}>
             <li style={pill}>
               <Icon>

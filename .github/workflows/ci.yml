@@ -72,7 +72,6 @@ jobs:
           # Los correos se registran en el log en vez de enviarse: los recorridos
           # de reserva y contacto no pueden depender de Resend ni gastar cuota.
           MAIL_DRY_RUN: '1'
-          NODE_ENV: development
           NEXT_PUBLIC_FOMO_SLOTS: '0'
 
       - uses: actions/upload-artifact@v4
