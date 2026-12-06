@@ -2,7 +2,6 @@ import type { Metadata } from 'next'
 import { notFound } from 'next/navigation'
 import HomeNav from '@/components/home/HomeNav'
 import HomeHero from '@/components/home/HomeHero'
-import HomeTech from '@/components/home/HomeTech'
 import HomeSolutions from '@/components/home/HomeSolutions'
 import HomeCases from '@/components/home/HomeCases'
 import HomeProcess from '@/components/home/HomeProcess'
@@ -57,7 +56,6 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
         <div className="xp" aria-hidden="true" />
         <HomeNav />
         <HomeHero lang={lang} />
-        <HomeTech lang={lang} />
         <HomeSolutions lang={lang} />
         <HomeCases lang={lang} />
         <HomeProcess lang={lang} />

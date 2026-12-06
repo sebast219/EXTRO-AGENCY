@@ -35,59 +35,6 @@ export default function HomeHero({ lang }: { lang: Locale }) {
           {c.secondary}
         </a>
       </div>
-      <div className="h-win" style={{ position: "relative", maxWidth: "900px", margin: "0 auto", textAlign: "left" }}>
-        <div aria-hidden="true" style={{ position: "absolute", left: "10%", right: "10%", top: "-10px", height: "1px", background: "linear-gradient(90deg,transparent,rgba(0,102,255,0.9),transparent)" }}></div>
-        <div className="h-win-in" style={{ borderRadius: "16px 16px 0 0", border: "1px solid rgba(255,255,255,0.12)", borderBottom: "0", background: "linear-gradient(180deg,#0e0e10 0%,#08080a 100%)", boxShadow: "0 -20px 80px rgba(0,102,255,0.15)", overflow: "hidden" }}>
-          <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", gap: "16px", padding: "14px 18px", borderBottom: "1px solid rgba(255,255,255,0.08)" }}>
-            <div style={{ display: "flex", gap: "7px" }} aria-hidden="true">
-              <span style={{ width: "11px", height: "11px", borderRadius: "999px", background: "rgba(255,255,255,0.14)" }}></span>
-              <span style={{ width: "11px", height: "11px", borderRadius: "999px", background: "rgba(255,255,255,0.14)" }}></span>
-              <span style={{ width: "11px", height: "11px", borderRadius: "999px", background: "rgba(255,255,255,0.14)" }}></span>
-            </div>
-            <span style={{ fontFamily: "var(--font-mono),monospace", fontSize: "13px", color: "rgba(255,255,255,0.5)" }}>
-              {c.window.title}
-            </span>
-            <span style={{ display: "inline-flex", alignItems: "center", gap: "6px", fontFamily: "var(--font-mono),monospace", fontSize: "12px", color: "#7fb2ff" }}>
-              <span style={{ width: "6px", height: "6px", borderRadius: "999px", background: "#0066ff", boxShadow: "0 0 8px #0066ff" }} aria-hidden="true"></span>
-              {c.window.live}
-            </span>
-          </div>
-          <div style={{ padding: "26px 28px 34px", fontFamily: "var(--font-mono),monospace", fontSize: "clamp(12px, 1.2vw, 15px)", lineHeight: "2.05", color: "rgba(255,255,255,0.75)", overflowX: "auto" }}>
-            <div className="t-line" style={{ whiteSpace: "nowrap" }}>
-              <span style={{ color: "rgba(255,255,255,0.4)" }}>{"$"}</span>
-              {` ${c.terminal.command} `}
-              <span style={{ color: "#fff" }}>{c.terminal.client}</span>
-            </div>
-            {c.terminal.done.map((line) => (
-              <div key={line} className="t-line" style={{ display: "flex", justifyContent: "space-between", gap: "24px", whiteSpace: "nowrap" }}>
-                <span>
-                  <span style={{ color: "rgb(74, 222, 128)" }}>{"✓"}</span>
-                  {` ${line}`}
-                </span>
-                <span style={{ color: "rgba(255, 255, 255, 0.4)" }}>
-                  <br />
-                </span>
-              </div>
-            ))}
-            <div className="t-line" style={{ display: "flex", justifyContent: "space-between", gap: "24px", whiteSpace: "nowrap" }}>
-              <span>
-                <span style={{ color: "rgb(127, 178, 255)" }}>{"●"}</span>
-                {" "}
-                <span style={{ color: "rgb(255, 255, 255)" }}>{c.terminal.working}</span>
-                <span className="caret" aria-hidden="true"></span>
-              </span>
-              <span style={{ color: "rgba(255, 255, 255, 0.4)" }}>
-                <br />
-              </span>
-            </div>
-            <div className="t-line" style={{ whiteSpace: "nowrap" }}>
-              <span style={{ color: "rgba(255,255,255,0.4)" }}>{"→"}</span>
-              {` ${c.terminal.url} `}
-              <span style={{ color: "rgba(255,255,255,0.4)" }}>{c.terminal.note}</span>
-            </div>
-          </div>
-        </div>
-      </div>
     </section>
   )
 }
