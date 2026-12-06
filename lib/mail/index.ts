@@ -25,8 +25,18 @@ export const escapeHtml = (value: string): string =>
 
 const BRAND = 'EXTRO'
 const ASSETS = 'https://extro.com.co'
-const LOGO_URL = `${ASSETS}/images/brand/extro-logo.png`
-const ICON_URL = `${ASSETS}/icon.png`
+/**
+ * Logo e ícono van incrustados en el correo (adjuntos inline con Content-ID),
+ * no enlazados: así se ven aunque el cliente bloquee imágenes remotas
+ * (Outlook lo hace por defecto) o no haya conexión al abrirlo.
+ */
+export const MAIL_IMAGES = [
+  { cid: 'extro-logo', filename: 'extro-logo.png', url: `${ASSETS}/images/brand/extro-logo.png` },
+  { cid: 'extro-icon', filename: 'extro-icon.png', url: `${ASSETS}/icon.png` },
+] as const
+
+const LOGO_URL = 'cid:extro-logo'
+const ICON_URL = 'cid:extro-icon'
 
 const FONT_DISPLAY = "'Space Grotesk', 'Helvetica Neue', Arial, sans-serif"
 const FONT_SANS = "Inter, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif"
@@ -186,7 +196,7 @@ function layout(opts: {
         <!-- Logo -->
         <tr>
           <td style="padding:0 4px 20px">
-            <img src="${LOGO_URL}" width="96" height="28" alt="${BRAND}" style="display:block;width:96px;height:28px;border:0" />
+            <img src="${LOGO_URL}" width="96" height="28" alt="${BRAND}" style="display:block;width:96px;height:28px;border:0;color:${C.text};font-family:${FONT_DISPLAY};font-size:20px;font-weight:700;letter-spacing:-0.04em" />
           </td>
         </tr>
 
@@ -418,6 +428,12 @@ export async function sendMail(opts: {
       replyTo: opts.replyTo,
       subject: opts.subject,
       html: opts.html,
+      attachments: MAIL_IMAGES.filter((img) => opts.html.includes(`cid:${img.cid}`)).map((img) => ({
+        path: img.url,
+        filename: img.filename,
+        contentType: 'image/png',
+        contentId: img.cid,
+      })),
     })
 
     if (error) {
