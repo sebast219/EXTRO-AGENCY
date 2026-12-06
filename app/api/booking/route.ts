@@ -5,7 +5,7 @@ import { clientIp, rateLimit, rateLimitHeaders } from '@/lib/rate-limit'
 import { sendMail, bookingConfirmation, bookingNotification } from '@/lib/mail'
 import { createMeeting, getBusyForDate, isCalendarEnabled } from '@/lib/google/calendar'
 import { isBookable } from '@/features/booking/availability'
-import { formatDateLong, formatWeekday, to12h } from '@/features/booking/time'
+import { formatDateLong, formatDateShort, formatTimeZoneLabel, formatWeekday, to12h } from '@/features/booking/time'
 import { log, captureException } from '@/lib/observability/logger'
 
 export const runtime = 'nodejs'
@@ -61,6 +61,8 @@ export async function POST(req: Request) {
   const dateLabel = formatDateLong(date, locale, tz)
   const timeLabel = to12h(time)
   const weekday = formatWeekday(date, locale, tz)
+  const dateShort = formatDateShort(date, locale, tz)
+  const timeZoneLabel = formatTimeZoneLabel(date, tz)
 
   // 1 · Evento con sala de Meet.
   const meeting = await createMeeting({
@@ -92,7 +94,8 @@ export async function POST(req: Request) {
       dateLabel,
       weekday,
       timeLabel,
-      timeZoneLabel: tz.replace('_', ' '),
+      dateShort,
+      timeZoneLabel,
       meetUrl: meeting?.meetUrl ?? null,
       locale,
     }),
@@ -117,7 +120,10 @@ export async function POST(req: Request) {
       name,
       email,
       dateLabel,
+      weekday,
       timeLabel,
+      dateShort,
+      timeZoneLabel,
       notes,
       meetUrl: meeting?.meetUrl ?? null,
     }),

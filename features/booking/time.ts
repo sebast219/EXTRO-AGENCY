@@ -107,3 +107,23 @@ export function formatWeekday(date: DateISO, locale: 'es' | 'en', tz: string): s
     weekday: 'long',
   }).format(new Date(`${date}T12:00:00Z`))
 }
+
+/** Fecha corta para espacios estrechos: '10 dic 2026' / 'Dec 10, 2026'. */
+export function formatDateShort(date: DateISO, locale: 'es' | 'en', tz: string): string {
+  const label = new Intl.DateTimeFormat(locale === 'es' ? 'es-CO' : 'en-US', {
+    timeZone: tz,
+    day: 'numeric',
+    month: 'short',
+    year: 'numeric',
+  }).format(new Date(`${date}T12:00:00Z`))
+  return locale === 'es' ? label.replace(/\./g, '').replace(/ de /g, ' ') : label
+}
+
+/** 'America/Bogota (GMT-5)': la zona con su desfase en esa fecha. */
+export function formatTimeZoneLabel(date: DateISO, tz: string): string {
+  const offset = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
+    .formatToParts(new Date(`${date}T12:00:00Z`))
+    .find((p) => p.type === 'timeZoneName')?.value
+  const name = tz.replace(/_/g, ' ')
+  return offset ? `${name} (${offset})` : name
+}
