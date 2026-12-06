@@ -41,9 +41,10 @@ const C = {
   text: '#fafafa',
   body: '#e4e4e7',
   muted: '#a1a1aa',
-  heroFrom: '#0044cc',
-  heroTo: '#000000',
-  heroSolid: '#06173d',
+  /** Resplandor azul de la cabecera: dos elipses ancladas abajo, sobre la tarjeta. */
+  heroGlow:
+    'radial-gradient(ellipse 60% 70% at 50% 92%,rgba(0,40,140,0.5) 0%,rgba(0,24,90,0.22) 45%,rgba(10,10,11,0) 75%),' +
+    'radial-gradient(ellipse 70% 80% at 50% 100%,rgba(0,102,255,0.22) 0%,rgba(0,102,255,0.06) 50%,rgba(10,10,11,0) 78%)',
   button: '#fafafa',
   buttonText: '#18181b',
 }
@@ -156,6 +157,13 @@ function layout(opts: {
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Space+Grotesk:wght@600;700&family=JetBrains+Mono:wght@400&display=swap" rel="stylesheet" />
   <style>
     body { margin:0; padding:0; background:${C.page}; }
+    @supports ((-webkit-background-clip:text) or (background-clip:text)) {
+      .hero-title {
+        background:linear-gradient(180deg,#ffffff 0%,#ffffff 40%,rgba(255,255,255,0.55) 100%);
+        -webkit-background-clip:text; background-clip:text;
+        -webkit-text-fill-color:transparent; color:transparent !important;
+      }
+    }
     @media (max-width:620px) {
       .outer { padding:24px 12px 32px !important; }
       .px { padding-left:22px !important; padding-right:22px !important; }
@@ -187,7 +195,7 @@ function layout(opts: {
           <td bgcolor="${C.card}" style="background:${C.card};border:1px solid rgba(255,255,255,0.1);border-radius:16px;overflow:hidden">
             <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
               <tr>
-                <td class="px hero" align="center" bgcolor="${C.heroSolid}" style="padding:52px 40px 44px;text-align:center;background-color:${C.heroSolid};background-image:linear-gradient(180deg,${C.heroFrom} 0%,${C.heroTo} 100%);border-bottom:1px solid rgba(255,255,255,0.08);border-radius:15px 15px 0 0">
+                <td class="px hero" align="center" bgcolor="${C.card}" style="padding:52px 40px 44px;text-align:center;background-color:${C.card};background-image:${C.heroGlow};border-bottom:1px solid rgba(255,255,255,0.08);border-radius:15px 15px 0 0">
                   <h1 class="hero-title" style="margin:0 0 14px;font-family:${FONT_DISPLAY};font-size:${lg ? 44 : 40}px;font-weight:600;line-height:${lg ? 1 : 1.05};letter-spacing:-0.045em;color:#ffffff">${escapeHtml(opts.title)}</h1>
                   <p style="margin:0;font-family:${FONT_SANS};font-size:${lg ? 17 : 16}px;font-weight:500;color:#bfbfbf;color:rgba(255,255,255,0.75)">${escapeHtml(opts.subtitle)}</p>
                 </td>
