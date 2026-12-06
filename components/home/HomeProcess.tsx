@@ -27,7 +27,7 @@ export default function HomeProcess({ lang }: { lang: Locale }) {
               <li key={step.title} className="p-step">
                 <span className="p-seg" aria-hidden="true"></span>
                 <span className="p-dot" aria-hidden="true"></span>
-                <div style={{ fontFamily: "var(--font-mono),monospace", fontSize: "12px", color: "rgba(255,255,255,0.45)", marginBottom: "10px" }}>
+                <div style={{ fontFamily: "var(--font-mono),monospace", fontSize: "12px", color: "rgba(255,255,255,0.6)", marginBottom: "10px" }}>
                   {String(i + 1).padStart(2, "0")}
                 </div>
                 <div style={{ fontFamily: "var(--font-space),sans-serif", fontSize: "21px", fontWeight: "600", marginBottom: "8px" }}>

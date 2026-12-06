@@ -192,7 +192,7 @@ export default function HomeBooking() {
     setError('')
   }
 
-  const stepColor = (n: number) => (n === step ? '#7fb2ff' : n < step ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.35)')
+  const stepColor = (n: number) => (n === step ? '#7fb2ff' : n < step ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.55)')
 
   const renderSlots = (slots: Time24[]) =>
     slots.map((t) => {
@@ -275,11 +275,11 @@ export default function HomeBooking() {
         >
           <div style={{ display: 'flex', alignItems: 'center', gap: 8, padding: '16px 22px', borderBottom: '1px solid rgba(255,255,255,0.08)', fontFamily: mono, fontSize: 12, flexWrap: 'wrap' }}>
             <span style={{ color: stepColor(1) }}>{c.steps[0]}</span>
-            <span style={{ color: 'rgba(255,255,255,0.2)' }}>—</span>
+            <span aria-hidden="true" style={{ width: 12, height: 1, background: 'rgba(255,255,255,0.2)' }} />
             <span style={{ color: stepColor(2) }}>{c.steps[1]}</span>
-            <span style={{ color: 'rgba(255,255,255,0.2)' }}>—</span>
+            <span aria-hidden="true" style={{ width: 12, height: 1, background: 'rgba(255,255,255,0.2)' }} />
             <span style={{ color: stepColor(3) }}>{c.steps[2]}</span>
-            <span style={{ color: 'rgba(255,255,255,0.2)' }}>—</span>
+            <span aria-hidden="true" style={{ width: 12, height: 1, background: 'rgba(255,255,255,0.2)' }} />
             <span style={{ color: stepColor(4) }}>{c.steps[3]}</span>
           </div>
 
@@ -315,7 +315,7 @@ export default function HomeBooking() {
                 </div>
                 <div style={{ display: 'grid', gridTemplateColumns: 'repeat(7, minmax(0, 1fr))', marginBottom: 6 }} aria-hidden="true">
                   {c.days.map((d) => (
-                    <div key={d} style={{ fontFamily: mono, fontSize: 11, textAlign: 'center', color: 'rgba(255,255,255,0.4)', padding: '6px 0' }}>
+                    <div key={d} style={{ fontFamily: mono, fontSize: 11, textAlign: 'center', color: 'rgba(255,255,255,0.6)', padding: '6px 0' }}>
                       {d}
                     </div>
                   ))}
@@ -354,7 +354,7 @@ export default function HomeBooking() {
                     )
                   })}
                 </div>
-                <p role="status" style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.45)' }}>
+                <p role="status" style={{ margin: '16px 0 0', textAlign: 'center', fontSize: 13, color: 'rgba(255,255,255,0.6)' }}>
                   {c.dayHint}
                 </p>
               </div>
@@ -369,11 +369,11 @@ export default function HomeBooking() {
                   </p>
                 ) : (
                   <>
-                    <p style={{ margin: '10px 0', fontFamily: mono, fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>{c.morning}</p>
+                    <p style={{ margin: '10px 0', fontFamily: mono, fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{c.morning}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 8, marginBottom: 20 }}>
                       {renderSlots(MORNING_SLOTS)}
                     </div>
-                    <p style={{ margin: '0 0 10px', fontFamily: mono, fontSize: 12, color: 'rgba(255,255,255,0.45)' }}>{c.afternoon}</p>
+                    <p style={{ margin: '0 0 10px', fontFamily: mono, fontSize: 12, color: 'rgba(255,255,255,0.6)' }}>{c.afternoon}</p>
                     <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(96px, 1fr))', gap: 8 }}>
                       {renderSlots(AFTERNOON_SLOTS)}
                     </div>

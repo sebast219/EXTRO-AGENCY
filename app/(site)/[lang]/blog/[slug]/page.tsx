@@ -8,7 +8,7 @@ import { getPost, listPosts, formatPostDate } from '@/lib/content/posts'
 import { isLocale, localizedPath, absoluteUrl, LOCALES } from '@/lib/i18n/config'
 import { safeJsonLd } from '@/lib/seo/json-ld'
 import { blogAlternates } from '@/lib/content/blog-i18n'
-import { blogPostingSchema } from '@/lib/seo/schema'
+import { blogPostingSchema, breadcrumbSchema } from '@/lib/seo/schema'
 import { socialMeta } from '@/lib/seo/social'
 
 /**
@@ -69,6 +69,14 @@ export default async function PostPage({
   if (!post) notFound()
 
   const articleSchema = blogPostingSchema(post, lang)
+  const crumbs = breadcrumbSchema(
+    [
+      { name: lang === 'en' ? 'Home' : 'Inicio', path: '/' },
+      { name: 'Blog', path: '/blog' },
+      { name: post.title, path: `/blog/${post.slug}` },
+    ],
+    lang,
+  )
 
   return (
     <SiteChrome lang={lang}>
@@ -149,6 +157,10 @@ export default async function PostPage({
         <script
           type="application/ld+json"
           dangerouslySetInnerHTML={{ __html: safeJsonLd(articleSchema) }}
+        />
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: safeJsonLd(crumbs) }}
         />
       </article>
     </SiteChrome>

@@ -39,6 +39,22 @@ const ES: FaqItem[] = [
     q: '¿Trabajan con empresas que ya tienen equipo de tecnología?',
     a: 'Sí. Nos integramos con tu equipo actual para acelerar tu hoja de ruta o tomar proyectos específicos, sin reemplazar a nadie.',
   },
+  {
+    q: '¿Qué recibo en las primeras 48 horas?',
+    a: 'Tu solución. En las primeras 48 horas entendemos el problema contigo y te entregamos la solución sobre lo más importante de tu operación. Desde ahí, cada semana ves avances hasta completar el alcance acordado.',
+  },
+  {
+    q: '¿Cómo veo el avance de mi proyecto?',
+    a: 'Cada semana te mostramos lo construido funcionando en producción, no en una presentación. Revisas, das tu opinión y ajustamos en la siguiente entrega.',
+  },
+  {
+    q: '¿Qué tipo de software desarrollan?',
+    a: 'Software administrativo a la medida, apps móviles, apps web, ecommerce y pagos, automatizaciones con WhatsApp y alertas, IA y agentes, e integraciones con APIs y los sistemas que ya usas.',
+  },
+  {
+    q: '¿Puedo cambiar el alcance a mitad del proyecto?',
+    a: 'Sí. Como ves avances cada semana, puedes ajustar prioridades sobre la marcha. Si el cambio modifica el alcance, actualizamos la cotización y solo seguimos con tu aprobación.',
+  },
 ]
 
 const EN: FaqItem[] = [
@@ -73,6 +89,22 @@ const EN: FaqItem[] = [
   {
     q: 'Do you work with companies that already have a tech team?',
     a: 'Yes. We plug into your current team to speed up your roadmap or take specific projects, without replacing anyone.',
+  },
+  {
+    q: 'What do I get in the first 48 hours?',
+    a: 'Your solution. In the first 48 hours we understand the problem with you and deliver the solution for the most important part of your operation. From there, you see progress every week until the agreed scope is complete.',
+  },
+  {
+    q: 'How do I follow my project?',
+    a: 'Every week we show you what was built running in production, not in a slide deck. You review it, give feedback and we adjust in the next delivery.',
+  },
+  {
+    q: 'What kind of software do you build?',
+    a: 'Custom back-office software, mobile apps, web apps, ecommerce and payments, WhatsApp automations and alerts, AI and agents, and integrations with APIs and the systems you already use.',
+  },
+  {
+    q: 'Can I change the scope mid-project?',
+    a: 'Yes. Since you see progress every week, you can reshuffle priorities along the way. If a change affects the scope, we update the quote and only continue with your approval.',
   },
 ]
 

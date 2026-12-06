@@ -5,6 +5,8 @@ import BlogIndex from '@/components/blog/BlogIndex'
 import { listPosts, formatPostDate } from '@/lib/content/posts'
 import { alternatesFor, absoluteUrl, isLocale, localizedPath, type Locale } from '@/lib/i18n/config'
 import { socialMeta } from '@/lib/seo/social'
+import { breadcrumbSchema } from '@/lib/seo/schema'
+import { safeJsonLd } from '@/lib/seo/json-ld'
 
 /**
  * CSP nonce (proxy.ts): el nonce solo se estampa en <script> cuando la página
@@ -61,6 +63,20 @@ export default async function BlogPage({ params }: { params: Promise<{ lang: str
           excerpt: p.excerpt,
           readTime: p.readTime,
         }))}
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: safeJsonLd(
+            breadcrumbSchema(
+              [
+                { name: lang === 'en' ? 'Home' : 'Inicio', path: '/' },
+                { name: 'Blog', path: '/blog' },
+              ],
+              lang,
+            ),
+          ),
+        }}
       />
     </SiteChrome>
   )
