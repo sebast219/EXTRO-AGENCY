@@ -108,22 +108,48 @@ export function formatWeekday(date: DateISO, locale: 'es' | 'en', tz: string): s
   }).format(new Date(`${date}T12:00:00Z`))
 }
 
-/** Fecha corta para espacios estrechos: '10 dic 2026' / 'Dec 10, 2026'. */
-export function formatDateShort(date: DateISO, locale: 'es' | 'en', tz: string): string {
-  const label = new Intl.DateTimeFormat(locale === 'es' ? 'es-CO' : 'en-US', {
+const capitalizeFirst = (value: string): string => value.charAt(0).toUpperCase() + value.slice(1)
+const noonUtc = (date: DateISO): Date => new Date(`${date}T12:00:00Z`)
+
+/** Titular de fecha para el cliente: 'Jueves, 10 de diciembre' / 'Thursday, December 10'. */
+export function formatDateHeadline(date: DateISO, locale: 'es' | 'en', tz: string): string {
+  return capitalizeFirst(
+    new Intl.DateTimeFormat(locale === 'es' ? 'es-CO' : 'en-US', {
+      timeZone: tz,
+      weekday: 'long',
+      day: 'numeric',
+      month: 'long',
+    }).format(noonUtc(date)),
+  )
+}
+
+/** Fecha media en español para avisos internos: 'Jueves, 10 dic. 2026'. */
+export function formatDateMediumEs(date: DateISO, tz: string): string {
+  const parts = new Intl.DateTimeFormat('es-CO', {
     timeZone: tz,
+    weekday: 'long',
     day: 'numeric',
     month: 'short',
     year: 'numeric',
-  }).format(new Date(`${date}T12:00:00Z`))
-  return locale === 'es' ? label.replace(/\./g, '').replace(/ de /g, ' ') : label
+  }).formatToParts(noonUtc(date))
+  const get = (type: string) => parts.find((p) => p.type === type)?.value ?? ''
+  const month = get('month').replace(/\./g, '')
+  return `${capitalizeFirst(get('weekday'))}, ${get('day')} ${month}. ${get('year')}`
 }
 
-/** 'America/Bogota (GMT-5)': la zona con su desfase en esa fecha. */
-export function formatTimeZoneLabel(date: DateISO, tz: string): string {
-  const offset = new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
-    .formatToParts(new Date(`${date}T12:00:00Z`))
+/** Desfase de la zona en esa fecha: 'GMT-5'. */
+function shortOffset(date: DateISO, tz: string): string | undefined {
+  return new Intl.DateTimeFormat('en-US', { timeZone: tz, timeZoneName: 'shortOffset' })
+    .formatToParts(noonUtc(date))
     .find((p) => p.type === 'timeZoneName')?.value
-  const name = tz.replace(/_/g, ' ')
-  return offset ? `${name} (${offset})` : name
+}
+
+const PLACE_BY_ZONE: Record<string, string> = { 'America/Bogota': 'Colombia' }
+
+/** Nota de zona horaria: 'Hora de Colombia (GMT-5)' / 'Colombia time (GMT-5)'. */
+export function formatTimeZoneNote(date: DateISO, tz: string, locale: 'es' | 'en'): string {
+  const place = PLACE_BY_ZONE[tz] ?? (tz.split('/').pop() ?? tz).replace(/_/g, ' ')
+  const offset = shortOffset(date, tz)
+  const suffix = offset ? ` (${offset})` : ''
+  return locale === 'es' ? `Hora de ${place}${suffix}` : `${place} time${suffix}`
 }
