@@ -5,7 +5,7 @@ import { clientIp, rateLimit, rateLimitHeaders } from '@/lib/rate-limit'
 import { sendMail, bookingConfirmation, bookingNotification } from '@/lib/mail'
 import { createMeeting, getBusyForDate, isCalendarEnabled } from '@/lib/google/calendar'
 import { isBookable } from '@/features/booking/availability'
-import { formatDateLong, formatDateShort, formatTimeZoneLabel, formatWeekday, to12h } from '@/features/booking/time'
+import { formatDateHeadline, formatDateLong, formatDateMediumEs, formatTimeZoneNote, to12h } from '@/features/booking/time'
 import { log, captureException } from '@/lib/observability/logger'
 
 export const runtime = 'nodejs'
@@ -60,9 +60,8 @@ export async function POST(req: Request) {
 
   const dateLabel = formatDateLong(date, locale, tz)
   const timeLabel = to12h(time)
-  const weekday = formatWeekday(date, locale, tz)
-  const dateShort = formatDateShort(date, locale, tz)
-  const timeZoneLabel = formatTimeZoneLabel(date, tz)
+  const dateHeadline = formatDateHeadline(date, locale, tz)
+  const timeZoneNote = formatTimeZoneNote(date, tz, locale)
 
   // 1 · Evento con sala de Meet.
   const meeting = await createMeeting({
@@ -91,11 +90,10 @@ export async function POST(req: Request) {
       name,
       email,
       notes,
-      dateLabel,
-      weekday,
+      dateHeadline,
       timeLabel,
-      dateShort,
-      timeZoneLabel,
+      timeZone: tz.replace(/_/g, ' '),
+      timeZoneNote,
       meetUrl: meeting?.meetUrl ?? null,
       locale,
     }),
@@ -115,15 +113,12 @@ export async function POST(req: Request) {
     event: 'booking.notification',
     to: env.CONTACT_TO,
     replyTo: email,
-    subject: `Intro call · ${name} · ${dateLabel} ${timeLabel}`,
+    subject: `Llamada introductoria · ${name} · ${dateLabel} ${timeLabel}`,
     html: bookingNotification({
       name,
       email,
-      dateLabel,
-      weekday,
+      dateLabel: formatDateMediumEs(date, tz),
       timeLabel,
-      dateShort,
-      timeZoneLabel,
       notes,
       meetUrl: meeting?.meetUrl ?? null,
     }),
