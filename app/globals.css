@@ -164,7 +164,7 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto 
 @media (max-width:640px){
 .bento{display:flex !important;align-items:flex-start;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
 .bento::-webkit-scrollbar{display:none}
-.bento>.bcard{flex:0 0 86%;scroll-snap-align:start;min-height:0 !important}
+.bento>.bcard{flex:0 0 86%;scroll-snap-align:start}
 .bx-swipe{display:flex;align-items:center;gap:8px;margin:-36px 0 18px;font-family:var(--font-mono),monospace;font-size:12px;color:rgba(255,255,255,.5)}
 .bx-swipe svg{animation:swipeNudge 1.6s ease-in-out infinite}
 }
