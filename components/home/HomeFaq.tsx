@@ -1,14 +1,20 @@
 'use client'
 
 import { useState } from 'react'
-import { getFaqItems } from './faq-items'
+import { getFaqItems, type FaqScope } from './faq-items'
 import { HOME_COPY } from '@/lib/i18n/home-copy'
-import type { Locale } from '@/lib/i18n/config'
+import { localizedPath, type Locale } from '@/lib/i18n/config'
 
-export default function HomeFaq({ lang }: { lang: Locale }) {
+/**
+ * scope 'home': preguntas clave + enlace a /faq. scope 'all': página /faq (el
+ * título pasa a ser el h1). Las respuestas cerradas se renderizan con `hidden`
+ * para que estén en el HTML (crawlers y JSON-LD coinciden con lo visible).
+ */
+export default function HomeFaq({ lang, scope = 'home' }: { lang: Locale; scope?: FaqScope }) {
   const [openIdx, setOpenIdx] = useState<number | null>(0)
   const c = HOME_COPY[lang].faq
-  const items = getFaqItems(lang)
+  const items = getFaqItems(lang, scope)
+  const Title = scope === 'all' ? 'h1' : 'h2'
 
   return (
     <section
@@ -35,7 +41,7 @@ export default function HomeFaq({ lang }: { lang: Locale }) {
             />
             {c.eyebrow}
           </div>
-          <h2
+          <Title
             className="grad rv"
             style={{
               margin: '0 0 16px',
@@ -47,7 +53,7 @@ export default function HomeFaq({ lang }: { lang: Locale }) {
             }}
           >
             {c.title}
-          </h2>
+          </Title>
           <p style={{ margin: 0, fontSize: 16, lineHeight: 1.6, color: 'rgba(255,255,255,0.6)' }}>
             {c.contact}{' '}
             <a href="mailto:consultas@extro.com.co" style={{ color: '#fff' }}>
@@ -110,20 +116,32 @@ export default function HomeFaq({ lang }: { lang: Locale }) {
                     </span>
                   </button>
                 </h3>
-                {open && (
-                  <div
-                    id={`faq-panel-${i}`}
-                    role="region"
-                    aria-labelledby={`faq-button-${i}`}
-                    className="faq-a"
-                    style={{ padding: '0 36px 22px 0', fontSize: 16, lineHeight: 1.7, color: 'rgba(255,255,255,0.6)' }}
-                  >
-                    {item.a}
-                  </div>
-                )}
+                <div
+                  id={`faq-panel-${i}`}
+                  role="region"
+                  aria-labelledby={`faq-button-${i}`}
+                  className="faq-a"
+                  hidden={!open}
+                  style={{ padding: '0 36px 22px 0', fontSize: 16, lineHeight: 1.7, color: 'rgba(255,255,255,0.6)' }}
+                >
+                  {item.a}
+                </div>
               </div>
             )
           })}
+          {scope === 'home' && (
+            <a
+              href={localizedPath('/faq', lang)}
+              className="hx-link"
+              style={{ display: 'inline-flex', alignItems: 'center', gap: 8, marginTop: 22, fontSize: 15, fontWeight: 500, color: '#fafafa', textDecoration: 'none' }}
+            >
+              {c.seeAll}
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                <path d="M5 12h14" />
+                <path d="m12 5 7 7-7 7" />
+              </svg>
+            </a>
+          )}
         </div>
       </div>
     </section>

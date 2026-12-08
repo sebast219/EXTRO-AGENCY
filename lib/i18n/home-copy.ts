@@ -55,6 +55,7 @@ export type HomeCopy = {
     eyebrow: string
     title: string
     intro: string
+    swipeHint: string
     admin: {
       title: string
       before: string
@@ -176,7 +177,7 @@ export type HomeCopy = {
     months: string[]
     days: string[]
   }
-  faq: { eyebrow: string; title: string; contact: string }
+  faq: { eyebrow: string; title: string; contact: string; seeAll: string }
   clients: { eyebrow: string; title: string; subtitle: string; cta: string }
   footer: {
     homeAria: string
@@ -218,14 +219,14 @@ const es: HomeCopy = {
   },
   hero: {
     badge: 'Avances constantes · en producción',
-    titleLines: ['Software a medida.', 'Tu solución en 48 horas.'],
+    titleLines: ['Software a medida.', 'Primer avance en 48 horas.'],
     subtitle:
-      'Ingeniería de producto para equipos que no pueden esperar meses. En 48 horas tienes la solución y cada semana ves los avances. Precio fijo y el código es tuyo desde el primer día.',
+      'Ingeniería de producto para equipos que no pueden esperar meses. En 48 horas ves la primera versión funcionando y cada semana, nuevos avances. Precio fijo y el código es tuyo desde el primer día.',
     primary: 'Agendar llamada de 15 min',
     secondary: 'Ver en producción',
     guarantees: ['+ Precio fijo', '+ Código 100 % tuyo', '+ Empezamos en 48 h'],
     stats: [
-      { value: '48 h', label: 'tu solución' },
+      { value: '48 h', label: 'primer avance' },
       { value: 'Semanal', label: 'avances visibles' },
       { value: '100 %', label: 'código tuyo' },
     ],
@@ -254,6 +255,7 @@ const es: HomeCopy = {
     title: 'Lo que tu operación necesita. Construido, desplegado, tuyo.',
     intro:
       'La misma ingeniería para una startup y para una empresa. Lo único que cambia es el alcance.',
+    swipeHint: 'Desliza para ver más soluciones',
     admin: {
       title: 'Software administrativo a la medida',
       before: 'Reemplaza ',
@@ -419,6 +421,7 @@ const es: HomeCopy = {
     eyebrow: 'FAQ',
     title: 'Respuestas directas',
     contact: '¿Otra duda? Escríbenos a',
+    seeAll: 'Ver todas las preguntas',
   },
   clients: {
     eyebrow: 'Clientes',
@@ -466,14 +469,14 @@ const en: HomeCopy = {
   },
   hero: {
     badge: 'Continuous progress · shipped to production',
-    titleLines: ['Custom software.', 'Your solution in 48 hours.'],
+    titleLines: ['Custom software.', 'First release in 48 hours.'],
     subtitle:
-      "Engineering for teams that can't wait months. You get the solution within 48 hours and see progress every week. Fixed price, and the code is yours from day one.",
+      "Engineering for teams that can't wait months. You see the first working version within 48 hours, and new progress every week. Fixed price, and the code is yours from day one.",
     primary: 'Book a 15-min call',
     secondary: 'See it in production',
     guarantees: ['+ Fixed price', '+ 100 % your code', '+ We start in 48 h'],
     stats: [
-      { value: '48 h', label: 'your solution' },
+      { value: '48 h', label: 'first release' },
       { value: 'Weekly', label: 'visible progress' },
       { value: '100 %', label: 'your code' },
     ],
@@ -502,6 +505,7 @@ const en: HomeCopy = {
     title: 'What your operation needs. Built, deployed, yours.',
     intro:
       'The same engineering for a startup and an enterprise. Only the scope changes.',
+    swipeHint: 'Swipe to see more solutions',
     admin: {
       title: 'Custom operations software',
       before: 'Replace ',
@@ -678,6 +682,7 @@ const en: HomeCopy = {
     eyebrow: 'FAQ',
     title: 'Straight answers',
     contact: 'Another question? Email us at',
+    seeAll: 'See all questions',
   },
   clients: {
     eyebrow: 'Clients',

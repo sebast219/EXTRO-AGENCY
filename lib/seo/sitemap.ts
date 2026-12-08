@@ -7,7 +7,7 @@ import type { PostMeta } from '@/lib/content/posts'
  * their content changes; never use `new Date()`, which would make lastmod
  * change on every request and lose credibility with crawlers.
  */
-export const STATIC_LASTMOD = new Date('2026-11-16T12:00:00Z')
+export const STATIC_LASTMOD = new Date('2026-12-08T12:00:00Z')
 
 type Entry = MetadataRoute.Sitemap[number]
 
@@ -39,6 +39,7 @@ export function buildSitemap(esPosts: PostMeta[], enPosts: PostMeta[]): Metadata
   const entries: MetadataRoute.Sitemap = [
     ...pair('/', STATIC_LASTMOD, 'weekly', 1),
     ...pair('/blog', blogLastMod, 'weekly', 0.8),
+    ...pair('/faq', STATIC_LASTMOD, 'monthly', 0.6),
     ...pair('/terms', STATIC_LASTMOD, 'yearly', 0.3),
   ]
 

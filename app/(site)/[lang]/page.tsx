@@ -37,7 +37,7 @@ export default async function Home({ params }: { params: Promise<{ lang: string 
 
   // El esquema FAQ sale de la misma fuente que la UI (getFaqItems): no puede
   // desincronizarse ni mezclar idiomas con el contenido visible.
-  const faqSchema = buildFaqSchema(lang)
+  const faqSchema = buildFaqSchema(lang, 'home')
 
   return (
     <>
