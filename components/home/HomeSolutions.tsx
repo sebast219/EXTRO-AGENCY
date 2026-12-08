@@ -19,6 +19,13 @@ export default function HomeSolutions({ lang }: { lang: Locale }) {
         <p style={{ margin: "0 0 56px", maxWidth: "580px", fontSize: "18px", lineHeight: "1.6", color: "rgba(255,255,255,0.6)" }}>
           {c.intro}
         </p>
+        <p className="bx-swipe" aria-hidden="true">
+          {c.swipeHint}
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+            <path d="M5 12h14"></path>
+            <path d="m12 5 7 7-7 7"></path>
+          </svg>
+        </p>
         <div className="bento">
           <article className="bcard span2" data-bx="admin" style={{ position: "relative", overflow: "hidden", borderRadius: "16px", border: "1px solid rgba(255,255,255,0.08)", background: "#111113", minHeight: "400px", padding: "30px 28px", boxSizing: "border-box", display: "flex", flexDirection: "column", justifyContent: "space-between", gap: "24px" }}>
             <div className="bx-grid" aria-hidden="true" style={{ position: "absolute", inset: "0", left: "45%", backgroundImage: "linear-gradient(rgba(255,255,255,0.04) 1px, transparent 1px),linear-gradient(90deg, rgba(255,255,255,0.04) 1px, transparent 1px)", backgroundSize: "14px 14px", WebkitMaskImage: "radial-gradient(circle at 60% 50%, #000 0%, transparent 70%)", maskImage: "radial-gradient(circle at 60% 50%, #000 0%, transparent 70%)" }}></div>

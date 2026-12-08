@@ -140,6 +140,16 @@ describe('JSON-LD', () => {
     expect(JSON.stringify(en)).toContain('software agency')
     expect(es.mainEntity.length).toBe(en.mainEntity.length)
   })
+
+  it('FAQ home is a subset of /faq, same size in both languages', () => {
+    for (const lang of ['es', 'en'] as const) {
+      const home = faqSchema(lang, 'home').mainEntity.map((q) => q.name)
+      const all = faqSchema(lang, 'all').mainEntity.map((q) => q.name)
+      expect(home.length).toBe(7)
+      expect(all.length).toBe(12)
+      home.forEach((q) => expect(all).toContain(q))
+    }
+  })
 })
 
 describe('sitemap reciprocity', () => {

@@ -520,8 +520,9 @@ class HomeFx {
       const rise = (targets, extra) => {
         gsap.utils.toArray(targets).forEach((el) => {
           gsap.from(el, Object.assign({
-            y: 32, opacity: 0, filter: 'blur(10px)', duration: 1.1, ease: EASE,
-            scrollTrigger: { trigger: el, start: 'top 88%', once: true }
+            // 0.8 s y disparo al 94 %: con 1.1 s / 88 % se veían pantallas negras al bajar rápido en móvil.
+            y: 24, opacity: 0, filter: 'blur(8px)', duration: 0.8, ease: EASE,
+            scrollTrigger: { trigger: el, start: 'top 94%', once: true }
           }, extra || {}));
         });
       };
@@ -545,8 +546,8 @@ class HomeFx {
       // Bento: entrada escalonada + spotlight + inclinación 3D
       gsap.set('.bcard', { transformPerspective: 1100 });
       ST.batch('.bcard', {
-        start: 'top 90%', once: true,
-        onEnter: (els) => gsap.from(els, { y: 60, opacity: 0, scale: 0.97, filter: 'blur(10px)', duration: 1.2, stagger: 0.1, ease: EASE })
+        start: 'top 94%', once: true,
+        onEnter: (els) => gsap.from(els, { y: 40, opacity: 0, scale: 0.97, filter: 'blur(8px)', duration: 0.9, stagger: 0.08, ease: EASE })
       });
       if (fine) $('.bcard').forEach((card) => {
         const rx = gsap.quickTo(card, 'rotationX', { duration: 0.6, ease: 'power3' });

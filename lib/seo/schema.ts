@@ -1,5 +1,5 @@
 import { SITE_URL, absoluteUrl, type Locale } from '@/lib/i18n/config'
-import { getFaqItems } from '@/components/home/faq-items'
+import { getFaqItems, type FaqScope } from '@/components/home/faq-items'
 import { ogImageFor } from '@/lib/seo/social'
 
 /** Stable entity ids: other JSON-LD blocks reference these instead of repeating the entity. */
@@ -28,7 +28,7 @@ export function organizationSchema(lang: Locale) {
       lang === 'en'
         ? 'EXTRO is a custom software engineering company. Get your project scoped at a fixed price; after delivery, keep evolving it with a monthly plan and steady progress in every phase. Includes 1 to 3 months of post-launch support, depending on project size.'
         : 'EXTRO es una empresa de ingeniería de software a medida. Cotiza tu proyecto con precio fijo; después de la entrega, sigue evolucionándolo con un plan mensual y avances constantes en cada fase. Incluye de 1 a 3 meses de soporte post-entrega según el tamaño del proyecto.',
-    email: 'hola@extro.com.co',
+    email: 'consultas@extro.com.co',
     telephone: '+573005865312',
     address: { '@type': 'PostalAddress', addressLocality: 'Medellín', addressCountry: 'CO' },
     areaServed: 'Worldwide',
@@ -66,12 +66,13 @@ export function websiteSchema(lang: Locale) {
   }
 }
 
-export function faqSchema(lang: Locale) {
+/** `scope` debe coincidir con las preguntas visibles en la página que lo emite. */
+export function faqSchema(lang: Locale, scope: FaqScope = 'home') {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
     inLanguage: lang,
-    mainEntity: getFaqItems(lang).map((item) => ({
+    mainEntity: getFaqItems(lang, scope).map((item) => ({
       '@type': 'Question',
       name: item.q,
       acceptedAnswer: { '@type': 'Answer', text: item.a },

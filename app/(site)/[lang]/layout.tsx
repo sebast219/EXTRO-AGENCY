@@ -55,9 +55,9 @@ const COPY = {
   es: {
     title: 'EXTRO — Ingeniería de software a medida, en producción',
     description:
-      'EXTRO es una empresa de ingeniería de software a medida. Tu solución en 48 horas, avances cada semana y precio fijo. El código es tuyo.',
+      'EXTRO es una empresa de ingeniería de software a medida. Primer avance en 48 horas, avances cada semana y precio fijo. El código es tuyo.',
     ogDescription:
-      'Empresa de ingeniería de software a medida: tu solución en 48 horas, avances semanales, precio fijo y el código es tuyo desde el primer día.',
+      'Empresa de ingeniería de software a medida: primer avance en 48 horas, avances semanales, precio fijo y el código es tuyo desde el primer día.',
     locale: 'es_CO',
     skip: 'Saltar al contenido',
     keywords: [
@@ -72,9 +72,9 @@ const COPY = {
   en: {
     title: 'EXTRO — Custom Software Engineering, in Production',
     description:
-      'EXTRO is a custom software engineering company. Your solution in 48 hours, progress every week and a fixed price. The code is yours.',
+      'EXTRO is a custom software engineering company. First release in 48 hours, progress every week and a fixed price. The code is yours.',
     ogDescription:
-      'Custom software engineering company: your solution in 48 hours, weekly progress, fixed price and the code is yours from day one.',
+      'Custom software engineering company: first release in 48 hours, weekly progress, fixed price and the code is yours from day one.',
     locale: 'en_US',
     skip: 'Skip to content',
     keywords: [

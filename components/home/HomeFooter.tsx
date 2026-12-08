@@ -50,7 +50,7 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
             </svg>
           </a>
         </div>
-        <h2 style={{ margin: "0 auto", fontFamily: "var(--font-space),sans-serif", fontWeight: "700", fontSize: "clamp(40px, min(6.6vw, 10.5vh), 112px)", lineHeight: "0.88", letterSpacing: "-0.045em", textTransform: "uppercase", textAlign: "center", width: "100%", maxWidth: "1340px", backgroundImage: "linear-gradient(180deg, #ffffff 100%, #daa47f 100%)", backgroundClip: "text", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
+        <h2 style={{ margin: "0 auto", fontFamily: "var(--font-space),sans-serif", fontWeight: "700", fontSize: "clamp(40px, min(6.6vw, 10.5vh), 112px)", lineHeight: "0.92", paddingTop: "0.14em", letterSpacing: "-0.045em", textTransform: "uppercase", textAlign: "center", width: "100%", maxWidth: "1340px", backgroundImage: "linear-gradient(180deg, #ffffff 100%, #daa47f 100%)", backgroundClip: "text", WebkitBackgroundClip: "text", WebkitTextFillColor: "transparent" }}>
           {c.heading[0]}{' '}
           <br />
           {c.heading[1]}{' '}
@@ -98,8 +98,8 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
               </span>
             </div>
             <div style={{ display: "flex", flexDirection: "column", gap: "2px", fontSize: "15px", lineHeight: "1.4" }}>
-              <a href="mailto:hola@extro.com.co" className="foot-link" style={{ color: "rgba(255,255,255,0.86)", textDecoration: "none" }}>
-                {"hola@extro.com.co"}
+              <a href="mailto:consultas@extro.com.co" className="foot-link" style={{ color: "rgba(255,255,255,0.86)", textDecoration: "none" }}>
+                {"consultas@extro.com.co"}
               </a>
               <a href="https://wa.me/573005865312" target="_blank" rel="noopener noreferrer" className="foot-link" style={{ color: "rgba(255,255,255,0.86)", textDecoration: "none" }}>
                 {"+57 300 586 5312"}
@@ -157,11 +157,11 @@ export default function HomeFooter({ lang, base = '' }: { lang: Locale; base?: s
               </span>
             </div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: "2px 18px", fontSize: "15px", lineHeight: "1.4" }}>
-              <a href="https://www.linkedin.com/in/sebastian-yepes-dev/" target="_blank" rel="noopener noreferrer" className="foot-link" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
+              <a href="https://www.linkedin.com/company/extro-sas/" target="_blank" rel="noopener noreferrer" className="foot-link" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
                 {"LinkedIn"}
               </a>
-              <a href="https://github.com/sebast219" target="_blank" rel="noopener noreferrer" className="foot-link" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
-                {"GitHub"}
+              <a href="https://www.instagram.com/extro.dev/" target="_blank" rel="noopener noreferrer" className="foot-link" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
+                {"Instagram"}
               </a>
               <a href={blog} className="foot-link" style={{ color: "rgba(255,255,255,0.72)", textDecoration: "none" }}>
                 {"Blog"}

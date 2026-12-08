@@ -220,7 +220,7 @@ function layout(opts: {
   const es = opts.lang === 'es'
   const tagline = es ? 'Ingeniería de software' : 'Software engineering'
   const rights = es ? 'Todos los derechos reservados.' : 'All rights reserved.'
-  const mail = `<a href="mailto:hola@extro.com.co" style="color:${C.text};text-decoration:none">hola@extro.com.co</a>`
+  const mail = `<a href="mailto:consultas@extro.com.co" style="color:${C.text};text-decoration:none">consultas@extro.com.co</a>`
 
   const footer = client
     ? `<tr>
@@ -445,7 +445,7 @@ export function bookingConfirmation(f: {
         meetSub: 'Enlace para unirte a la reunión',
         join: 'Unirse a la videollamada',
         noMeet:
-          'No pudimos generar el enlace de la videollamada. Responde a este correo o escríbenos a hola@extro.com.co y lo resolvemos antes de la reunión.',
+          'No pudimos generar el enlace de la videollamada. Responde a este correo o escríbenos a consultas@extro.com.co y lo resolvemos antes de la reunión.',
         extra: 'Información adicional',
         email: 'Correo',
         tz: 'Zona horaria',
@@ -465,7 +465,7 @@ export function bookingConfirmation(f: {
         meetSub: 'Link to join the meeting',
         join: 'Join the video call',
         noMeet:
-          'We could not generate the video call link. Reply to this email or write to hola@extro.com.co and we will sort it out before the meeting.',
+          'We could not generate the video call link. Reply to this email or write to consultas@extro.com.co and we will sort it out before the meeting.',
         extra: 'Additional information',
         email: 'Email',
         tz: 'Time zone',

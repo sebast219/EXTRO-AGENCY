@@ -1,10 +1,13 @@
 /**
- * FAQ de la home. Única fuente: la UI (HomeFaq) y el JSON-LD de la página la
- * leen de aquí, cada uno en su idioma.
+ * FAQ. Única fuente: la UI (HomeFaq, página /faq) y el JSON-LD la leen de aquí,
+ * cada uno en su idioma. La home muestra solo las de HOME_ORDER (las que
+ * resuelven objeciones de compra); /faq muestra todas. El JSON-LD
+ * de cada página usa exactamente las preguntas visibles en ella.
  */
 import type { Locale } from '@/lib/i18n/config'
 
 export type FaqItem = { q: string; a: string }
+export type FaqScope = 'home' | 'all'
 
 const ES: FaqItem[] = [
   {
@@ -21,7 +24,7 @@ const ES: FaqItem[] = [
   },
   {
     q: '¿Cuánto tarda un proyecto?',
-    a: 'En las primeras 48 horas tienes tu solución, y cada semana te mostramos los avances en producción. El tiempo total depende del alcance.',
+    a: 'En las primeras 48 horas ves la primera versión funcionando, y cada semana te mostramos los avances en producción. El tiempo total depende del alcance.',
   },
   {
     q: '¿Quién es dueño del código?',
@@ -41,7 +44,7 @@ const ES: FaqItem[] = [
   },
   {
     q: '¿Qué recibo en las primeras 48 horas?',
-    a: 'Tu solución. En las primeras 48 horas entendemos el problema contigo y te entregamos la solución sobre lo más importante de tu operación. Desde ahí, cada semana ves avances hasta completar el alcance acordado.',
+    a: 'Una primera versión funcionando. En las primeras 48 horas entendemos el problema contigo y ponemos en producción lo más importante de tu operación. Desde ahí, cada semana ves avances hasta completar el alcance acordado.',
   },
   {
     q: '¿Cómo veo el avance de mi proyecto?',
@@ -72,7 +75,7 @@ const EN: FaqItem[] = [
   },
   {
     q: 'How long does a project take?',
-    a: 'Within the first 48 hours you have your solution, and every week we show you the progress in production. Total time depends on scope.',
+    a: 'Within the first 48 hours you see the first working version, and every week we show you the progress in production. Total time depends on scope.',
   },
   {
     q: 'Who owns the code?',
@@ -92,7 +95,7 @@ const EN: FaqItem[] = [
   },
   {
     q: 'What do I get in the first 48 hours?',
-    a: 'Your solution. In the first 48 hours we understand the problem with you and deliver the solution for the most important part of your operation. From there, you see progress every week until the agreed scope is complete.',
+    a: 'A first working version. In the first 48 hours we understand the problem with you and ship the most important part of your operation to production. From there, you see progress every week until the agreed scope is complete.',
   },
   {
     q: 'How do I follow my project?',
@@ -108,6 +111,15 @@ const EN: FaqItem[] = [
   },
 ]
 
-export function getFaqItems(lang: Locale): FaqItem[] {
-  return lang === 'en' ? EN : ES
+// Orden de la home: primero la pregunta de "agencia" (keyword SEO) y luego las
+// objeciones en el orden en que suelen aparecer en una llamada de venta.
+const HOME_ORDER: Record<Locale, string[]> = {
+  es: ['¿Buscas una agencia de software?', '¿Qué recibo en las primeras 48 horas?', '¿Cómo se define el precio?', '¿Cuánto tarda un proyecto?', '¿Quién es dueño del código?', '¿Y si no me gusta lo que recibo?', '¿Qué pasa después de la entrega?'],
+  en: ['Are you looking for a software agency?', 'What do I get in the first 48 hours?', 'How is the price defined?', 'How long does a project take?', 'Who owns the code?', 'What if I do not like what I receive?', 'What happens after delivery?'],
+}
+
+export function getFaqItems(lang: Locale, scope: FaqScope = 'all'): FaqItem[] {
+  const all = lang === 'en' ? EN : ES
+  if (scope === 'all') return all
+  return HOME_ORDER[lang].map((q) => all.find((item) => item.q === q)).filter((item): item is FaqItem => !!item)
 }

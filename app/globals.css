@@ -156,3 +156,17 @@ html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth{scroll-behavior:auto 
 .p-seg{display:block;position:absolute;left:6px;top:20px;bottom:-4px;width:1px;background:linear-gradient(180deg,#0066ff,#7fb2ff);box-shadow:0 0 10px rgba(0,102,255,.7);transform-origin:50% 0;transform:scaleY(0)}
 .p-step:last-child .p-seg{display:none}
 }
+
+/* ===== Móvil: menos scroll (dic 2026) ===== */
+/* Soluciones: en móvil las 7 tarjetas pasan de una columna (~3.800 px) a un carrusel horizontal con snap. */
+.bx-swipe{display:none}
+@media (max-width:640px){
+.bento{display:flex !important;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin:0 -24px;padding:0 24px 8px;scroll-padding:0 24px;scrollbar-width:none;-webkit-overflow-scrolling:touch;overscroll-behavior-x:contain}
+.bento::-webkit-scrollbar{display:none}
+.bento>.bcard{flex:0 0 86%;scroll-snap-align:start;min-height:0 !important}
+.bx-swipe{display:flex;align-items:center;gap:8px;margin:-36px 0 18px;font-family:var(--font-mono),monospace;font-size:12px;color:rgba(255,255,255,.5)}
+.bx-swipe svg{animation:swipeNudge 1.6s ease-in-out infinite}
+}
+@keyframes swipeNudge{0%,100%{transform:translateX(0)}50%{transform:translateX(5px)}}
+/* Testimonios: una sola columna más baja en móvil; la tarjeta de 2 columnas quedaba en ~165 px de ancho. */
+@media (max-width:640px){.cl-wall{grid-template-columns:minmax(0,1fr) !important;height:440px !important;padding:0 20px !important}.cl-col:nth-child(n+2){display:none}}
